@@ -190,6 +190,15 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:14px;text-align:cent
 .filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--btn-fg)}
 .site[hidden]{display:none!important}
 .sub{color:var(--muted);margin:-16px 0 24px;max-width:60ch}
+.more-sites{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.more-sites h3{font-size:18px;margin:0 0 4px}
+.more-sites>p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 24px}
+.ms-grid div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ms-grid b{font-size:13px;letter-spacing:.04em;color:var(--fg)}
+.ms-grid a{font-size:14px;color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+.ms-grid a:hover{text-decoration:underline}
+
 
 
 @media(min-width:821px){.proj .shot{position:sticky;top:76px;align-self:start}.proj .shot img{min-height:320px}}
@@ -308,11 +317,15 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
 <section id="web"><div class="wrap">
   <p class="eyebrow">Main work</p>
   <h2>WordPress &amp; E-commerce Work</h2>
-  <p class="sub">7+ years building WordPress websites and online stores for clients in Saudi Arabia, the UAE, the UK and Pakistan. These are some of the live sites I built or customised.</p>
+  <p class="sub">7+ years building WordPress websites and online stores for clients in Saudi Arabia, the UAE, the UK and Pakistan. 132 of my sites are still live. Here are some I built or customised.</p>
   <div class="filters" role="group" aria-label="Filter sites by region">
     <button type="button" data-f="all" aria-pressed="true">All</button>
     <button type="button" data-f="Saudi Arabia" aria-pressed="false">Saudi Arabia</button>
+    <button type="button" data-f="UAE" aria-pressed="false">UAE</button>
     <button type="button" data-f="United Kingdom" aria-pressed="false">United Kingdom</button>
+    <button type="button" data-f="USA" aria-pressed="false">USA</button>
+    <button type="button" data-f="Pakistan" aria-pressed="false">Pakistan</button>
+    <button type="button" data-f="Australia" aria-pressed="false">Australia</button>
     <button type="button" data-f="Global" aria-pressed="false">Global</button>
   </div>
   <div class="webgrid">
@@ -376,6 +389,108 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
         <div class="go"><a class="btn sm" href="https://macromodule.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
       </div>
     </article>
+    <article class="site reveal" data-region="Saudi Arabia">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>element8.sa</span></div>
+        <div class="view" style="--c1:#1F4E79;--c2:#0F2A36"><b>Element8 Riyadh<small>Agency site</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Felement8.sa%2F?w=1280&amp;h=720" alt="Element8 Riyadh website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>Element8 Riyadh</h3><span class="flag">Saudi Arabia</span></div>
+        <div class="tags"><span>Agency site</span><span>Saudi market</span></div>
+        <p>Website for the Riyadh office of a digital marketing and technology agency.</p>
+        <div class="go"><a class="btn sm" href="https://element8.sa/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="UAE">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>gargashauto.ae</span></div>
+        <div class="view" style="--c1:#2B2B2B;--c2:#7A0E16"><b>Gargash Auto<small>Automotive</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fgargashauto.ae%2F?w=1280&amp;h=720" alt="Gargash Auto website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>Gargash Auto</h3><span class="flag">UAE</span></div>
+        <div class="tags"><span>Automotive</span><span>Dubai</span></div>
+        <p>Website for a Dubai automotive dealer and service brand.</p>
+        <div class="go"><a class="btn sm" href="https://gargashauto.ae/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="UAE">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lavistainteriors.com</span></div>
+        <div class="view" style="--c1:#B8862B;--c2:#3A2A16"><b>La Vista Interiors<small>Interior design</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Flavistainteriors.com%2F?w=1280&amp;h=720" alt="La Vista Interiors website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>La Vista Interiors</h3><span class="flag">UAE</span></div>
+        <div class="tags"><span>Interior design</span><span>Dubai</span></div>
+        <p>Portfolio and services website for a Dubai interior design company.</p>
+        <div class="go"><a class="btn sm" href="https://lavistainteriors.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="UAE">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>pumafreight.com</span></div>
+        <div class="view" style="--c1:#0E6B63;--c2:#0B2730"><b>Puma Freight<small>Logistics</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fpumafreight.com%2F?w=1280&amp;h=720" alt="Puma Freight website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>Puma Freight</h3><span class="flag">UAE</span></div>
+        <div class="tags"><span>Logistics</span><span>UAE</span></div>
+        <p>Company website for a UAE freight and logistics business.</p>
+        <div class="go"><a class="btn sm" href="https://pumafreight.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="UAE">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>bestaxca.com</span></div>
+        <div class="view" style="--c1:#2F5DA8;--c2:#132A4A"><b>Bestax Chartered Accountants<small>Accounting</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fbestaxca.com%2F?w=1280&amp;h=720" alt="Bestax Chartered Accountants website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>Bestax Chartered Accountants</h3><span class="flag">UAE</span></div>
+        <div class="tags"><span>Accounting</span><span>Dubai</span></div>
+        <p>Services website for a chartered accountancy firm in Dubai.</p>
+        <div class="go"><a class="btn sm" href="https://bestaxca.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="UAE">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>tecbrix.com</span></div>
+        <div class="view" style="--c1:#2F55D4;--c2:#0B1C2B"><b>TecBrix<small>Cloud &amp; AI</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ftecbrix.com%2F?w=1280&amp;h=720" alt="TecBrix website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>TecBrix Cloud &amp; AI</h3><span class="flag">UAE</span></div>
+        <div class="tags"><span>Technology</span><span>UAE</span></div>
+        <p>Company website for a UAE cloud and AI services provider.</p>
+        <div class="go"><a class="btn sm" href="https://tecbrix.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="USA">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>53w53.com</span></div>
+        <div class="view" style="--c1:#14263A;--c2:#55647A"><b>53 West 53<small>Real estate</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2F53w53.com%2F?w=1280&amp;h=720" alt="53 West 53 website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>53 West 53</h3><span class="flag">USA</span></div>
+        <div class="tags"><span>Real estate</span><span>New York</span></div>
+        <p>Website for 53 West 53, a luxury condominium tower in Manhattan.</p>
+        <div class="go"><a class="btn sm" href="https://53w53.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="Pakistan">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>ittefaqgroup.pk</span></div>
+        <div class="view" style="--c1:#1E7F74;--c2:#14263A"><b>Ittefaq Group<small>Real estate</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fittefaqgroup.pk%2F?w=1280&amp;h=720" alt="Ittefaq Group website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>Ittefaq Group</h3><span class="flag">Pakistan</span></div>
+        <div class="tags"><span>Real estate</span><span>Corporate</span></div>
+        <p>Corporate website for a Pakistani real estate and development group.</p>
+        <div class="go"><a class="btn sm" href="https://ittefaqgroup.pk/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+    <article class="site reveal" data-region="Australia">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>logitrain.com.au</span></div>
+        <div class="view" style="--c1:#7044D6;--c2:#1C1240"><b>Logitrain<small>Education</small></b><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Flogitrain.com.au%2F?w=1280&amp;h=720" alt="Logitrain website" loading="lazy" onerror="webImg(this)"></div></div>
+      <div class="info">
+        <div class="top"><h3>Logitrain</h3><span class="flag">Australia</span></div>
+        <div class="tags"><span>Education</span><span>Courses</span></div>
+        <p>Training-course website for an Australian IT and business training provider, part of a network of 45 sites.</p>
+        <div class="go"><a class="btn sm" href="https://logitrain.com.au/" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="more-sites reveal">
+    <h3>132 live websites in 9 countries</h3>
+    <p>Real estate, construction, healthcare, education, automotive, accounting and e-commerce clients. A few more of them:</p>
+    <div class="ms-grid">
+      <div><b>🇸🇦 Saudi Arabia</b><a href="https://insightss.co/ar/" target="_blank" rel="noopener">Insights KSA (Arabic) ↗</a><a href="https://dentelle.sa/" target="_blank" rel="noopener">Dentelle Riyadh ↗</a><a href="https://element8.sa/" target="_blank" rel="noopener">Element8 Riyadh ↗</a></div>
+      <div><b>🇦🇪 UAE</b><a href="https://ae.insightss.co/" target="_blank" rel="noopener">Insights UAE ↗</a><a href="https://iconicmotorsdubai.com/" target="_blank" rel="noopener">Iconic Motors Dubai ↗</a><a href="https://unec.co/" target="_blank" rel="noopener">United Engineering Construction ↗</a><a href="https://element8.ae/" target="_blank" rel="noopener">Element8 Dubai ↗</a></div>
+      <div><b>🇬🇧 United Kingdom</b><a href="https://uk.insightss.co/" target="_blank" rel="noopener">Insights UK ↗</a><a href="https://e-techaccountancy.com/" target="_blank" rel="noopener">E-Tech Accountancy ↗</a></div>
+      <div><b>🇺🇸 USA</b><a href="https://chillaxproperties.com/" target="_blank" rel="noopener">Chillax Properties ↗</a><a href="https://quranlearnacademy.com/" target="_blank" rel="noopener">Quran Learn Academy ↗</a><a href="https://knightrooter.com/" target="_blank" rel="noopener">Knight Rooter ↗</a><a href="https://handsofgoldstudio.com/" target="_blank" rel="noopener">Hands of Gold Studio ↗</a><a href="https://midasautomotive.com/" target="_blank" rel="noopener">Midas Automotive ↗</a></div>
+      <div><b>🇵🇰 Pakistan</b><a href="https://imperium.pk/" target="_blank" rel="noopener">Imperium Developers ↗</a><a href="https://vegapharmaceuticals.com/" target="_blank" rel="noopener">Vega Pharmaceuticals ↗</a><a href="https://gmcables.com/" target="_blank" rel="noopener">GM Cables & Pipes ↗</a><a href="https://techstore.pk/" target="_blank" rel="noopener">Techstore (WooCommerce) ↗</a><a href="https://islamichoney.com/" target="_blank" rel="noopener">Islamic Honey Centre ↗</a></div>
+      <div><b>🇦🇺 Australia & global</b><a href="https://digiu.com.au/" target="_blank" rel="noopener">DigiU ↗</a><a href="https://businessanalysiscourses.com.au/" target="_blank" rel="noopener">Business Analysis Courses ↗</a><a href="https://chiq.com/" target="_blank" rel="noopener">CHiQ ↗</a><a href="https://getserene.ca/" target="_blank" rel="noopener">Get Serene (Canada) ↗</a></div>
+    </div>
   </div>
 </div></section>
 
