@@ -88,7 +88,6 @@ nav .links{display:flex;align-items:center;gap:20px;font-size:14px}
 nav .links a{color:var(--muted);text-decoration:none}
 nav .links a:hover{color:var(--fg)}
 nav .links a.cta,nav .links a.cta:hover{color:var(--btn-fg)}
-@media(max-width:640px){nav .links a:not(.cta){display:none}}
 
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:var(--btn-fg)}
 .btn.ghost{background:transparent;color:var(--accent)}
@@ -290,7 +289,7 @@ section > .wrap > h2{font-size:clamp(32px,4.6vw,52px);line-height:1.08}
 .hero .eyebrow{font-size:12px;letter-spacing:.18em}
 .hero{grid-template-columns:1.25fr 1fr}
 /* nav */
-nav{background:rgba(0,0,0,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+nav{z-index:50;background:rgba(0,0,0,.72);border-bottom:1px solid rgba(255,255,255,.06)}
 nav b{font-weight:600;letter-spacing:.02em}
 nav .links a{color:#A9A7BC}
 nav .links a:hover{color:#fff}
@@ -302,6 +301,31 @@ nav .links a:hover{color:#fff}
 .btn.sm{padding:8px 16px;font-size:14px}
 nav .links a.cta{background:#fff;color:#000;border-color:#fff}
 nav .links a.cta:hover{color:#000}
+
+/* header v2 */
+nav .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+nav .mono{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:'Outfit',Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#0B0B12;background:linear-gradient(135deg,#EC80B8,#F6E6F0 45%,#B9C3FF 70%,#8C9DFF)}
+nav .bname{display:grid;line-height:1.15}
+nav .bname small{font-size:11.5px;color:#8F8DA6;letter-spacing:.02em}
+nav .links a:not(.cta){position:relative;padding-block:6px}
+nav .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#EC80B8,#8C9DFF);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav .links a:not(.cta):hover::after,nav .links a.active::after{transform:scaleX(1)}
+nav .links a.active{color:#fff}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#EC80B8,#B9C3FF,#8C9DFF);pointer-events:none}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;cursor:pointer;padding:0;place-items:center;align-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;margin:0 auto;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1000px){nav .links a:not(.cta){display:none}}
+@media(max-width:1000px){.burger{display:grid}
+  nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 18px;background:#05050A;border-bottom:1px solid rgba(255,255,255,.08);display:none}
+  nav.open .links{display:flex}
+  nav.open .links a:not(.cta){display:block;padding:13px 2px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+  nav .links a:not(.cta)::after{display:none}
+  nav .links a.cta{margin-top:14px;justify-content:center}
+}
+@media(max-width:420px){nav .bname small{display:none}}
 /* hero visual */
 .hero{padding-block:96px 72px;isolation:isolate}
 .hero::before{width:760px;height:760px;right:-260px;top:-160px;background:radial-gradient(circle,rgba(150,80,220,.30),rgba(224,122,185,.10) 40%,transparent 66%);filter:blur(20px)}
@@ -427,12 +451,13 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
 <div class="scroll-bar" aria-hidden="true"></div>
 
 <nav id="nav"><div class="wrap">
-  <b>Waqar Azeem</b>
-  <div class="links">
+  <a class="brand" href="#" aria-label="Waqar Azeem, back to top"><span class="mono">WA</span><span class="bname"><b>Waqar Azeem</b><small>WordPress &amp; Dashboards · Riyadh</small></span></a>
+  <div class="links" id="navlinks">
     <a href="#web">WordPress work</a><a href="#projects">Dashboards</a><a href="#help">What I bring</a><a href="#demo">Live demo</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
     <a class="cta btn sm" href="#contact">Contact</a>
   </div>
-</div></nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+</div><i class="nav-progress" id="navprog"></i></nav>
 
 <header class="wrap hero">
   <div class="art" aria-hidden="true">
@@ -945,6 +970,16 @@ Gross Margin % =
 <script>
 document.querySelectorAll('.case-btn').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.case);if(d&&d.showModal)d.showModal()}));
 document.querySelectorAll('.case-modal').forEach(d=>{d.querySelector('.cm-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+</script>
+<script>
+(function(){var nav=document.getElementById('nav'),b=document.getElementById('burger'),bar=document.getElementById('navprog');
+b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+var links=[].slice.call(nav.querySelectorAll('.links a:not(.cta)'));
+function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+var cur=null;links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=120)cur=a;});
+links.forEach(function(a){a.classList.toggle('active',a===cur);});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();})();
 </script>
 </body>
 </html>
