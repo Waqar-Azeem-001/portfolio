@@ -371,11 +371,11 @@ nav .links a.cta:hover{color:#000}
 footer{color:#6F6D84;border-top:1px solid var(--line)}
 footer{padding-block:0;text-align:left}
 .foot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 32px;padding-block:32px 36px}
-.foot-id b{display:block;color:#F4F2EC;font-size:15px}
-.foot-id span{font-size:13px}
-.foot-links{position:static;background:none;backdrop-filter:none;border:0;z-index:auto;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end}
-.foot-links a{color:inherit;text-decoration:none;font-size:14px}
-.foot-links a:hover{color:#F4F2EC}
+.foot-id b{display:block;font-family:'Outfit',Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:.02em;color:#fff;margin-bottom:4px}
+.foot-id span{font-size:14px;color:#A9A7BC}
+.foot-links{position:static;background:none;backdrop-filter:none;border:0;z-index:auto;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-end}
+.foot-links a{color:#A9A7BC;text-decoration:none;font-size:14px}
+.foot-links a:hover{color:#fff}
 .foot-copy{grid-column:1/-1;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.foot{grid-template-columns:1fr;padding-bottom:96px}.foot-links{justify-content:flex-start}}
 /* soft section glows */
@@ -887,8 +887,9 @@ Gross Margin % =
     <a href="mailto:waqarazeem54@gmail.com">Email</a>
     <a href="#">Back to top ↑</a>
   </nav>
-  <small class="foot-copy">© 2026 Waqar Azeem. All rights reserved.</small>
+  <small class="foot-copy">© <span id="yr">2026</span> Waqar Azeem. All rights reserved.</small>
 </div></footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script>
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
