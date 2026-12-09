@@ -154,10 +154,13 @@ section h2.reveal-h,section > .wrap > h2{font-size:clamp(28px,4vw,38px);margin:8
 .contact{background:#0F2A40;color:#F4F2EC;border-radius:20px;padding:44px;display:grid;gap:24px}
 .contact h2{font-size:clamp(28px,4vw,40px);color:#F4F2EC}
 .contact p{margin:0;color:#B9CBDA;max-width:52ch}
-.contact .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.contact .rows{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:22px 32px}
+.contact .rows div:nth-child(5){grid-column:1/-1}
+@media(max-width:960px){.contact .rows{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:48px}}
 .contact .rows div{display:grid;gap:2px}
 .contact .rows span{font-size:13px;color:#8FB0C9}
-.contact .rows a{color:#F4F2EC;font-weight:600;font-size:17px;text-decoration:none;word-break:break-word}
+.contact .rows a{color:#F4F2EC;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.contact .rows{grid-template-columns:1fr}.contact .rows a{white-space:normal;word-break:break-word}}
 .contact .btn{background:#48C2B3;border-color:#48C2B3;color:#0B1C2B;justify-self:start}
 @media(max-width:600px){.contact{padding:28px 22px}}
 footer{padding-block:28px 40px;color:var(--muted);font-size:14px;text-align:center}
