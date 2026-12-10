@@ -987,5 +987,19 @@ var cur=null;links.forEach(function(a){var el=document.querySelector(a.getAttrib
 links.forEach(function(a){a.classList.toggle('active',a===cur);});}
 addEventListener('scroll',onScroll,{passive:true});onScroll();})();
 </script>
+<script>
+/* Click tracking for Google Analytics: runs only once the GA tag is on the page */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;
+  var h=a.getAttribute('href')||'',ev=null,p={link_url:h,link_text:(a.textContent||'').trim().slice(0,60)};
+  if(/\.pdf$/i.test(h))ev='cv_download';
+  else if(/wa\.me/.test(h))ev='whatsapp_click';
+  else if(/linkedin\.com/.test(h))ev='linkedin_click';
+  else if(/github\.com/.test(h))ev='github_click';
+  else if(/^mailto:/.test(h))ev='email_click';
+  else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)ev='project_click';
+  if(ev)gtag('event',ev,p);
+},true);
+</script>
 </body>
 </html>
