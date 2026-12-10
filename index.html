@@ -456,6 +456,22 @@ footer{padding-block:0;text-align:left}
 .case-modal .cs b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B9C3FF;padding-top:3px}
 .case-modal .cs p{margin:0;color:var(--fg)}
 @media(max-width:520px){.case-modal .cs div{grid-template-columns:1fr;gap:2px}}
+
+/* services + faq */
+.svc-lead{color:var(--muted);max-width:62ch;margin:14px 0 26px;font-size:17px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.svc{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--fg);text-decoration:none;transition:border-color .3s,transform .3s}
+.svc h3{font-size:19px;margin:0 0 8px;color:#fff}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.svc span{display:inline-block;margin-top:14px;color:#C9B8F5;font-weight:500;font-size:14.5px}
+a.svc:hover{border-color:#E07AB9;transform:translateY(-3px)}
+.faq{display:grid;gap:10px;margin-top:22px;max-width:860px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 22px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:500;font-size:17px;color:#fff;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:#C9B8F5;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--muted)}
 </style>
 <script>document.documentElement.classList.add('js');
 function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=i.dataset.live}else i.remove()}</script>
@@ -465,6 +481,7 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
 {"@type":"ProfessionalService","name":"Waqar Azeem – WordPress Development","url":"https://waqar-azeem-001.github.io/portfolio/","founder":{"@id":"https://waqar-azeem-001.github.io/portfolio/#person"},"areaServed":["Saudi Arabia","United Arab Emirates","United Kingdom","United States","Pakistan"],"serviceType":["WordPress website development","WooCommerce store development","Shopify store development","Website speed optimization","Custom dashboard development"],"address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}}
 ]}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a WordPress website cost in Saudi Arabia?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the number of pages, whether you need Arabic and English, an online store, or custom features. After a short call I send a fixed quote with the scope and timeline, so there are no surprises."}}, {"@type": "Question", "name": "How long does it take to build a WordPress website?", "acceptedAnswer": {"@type": "Answer", "text": "A business website of 5 to 10 pages usually takes 1 to 3 weeks once the content is ready. An online store or a custom dashboard takes longer, depending on products and features."}}, {"@type": "Question", "name": "Can you build a bilingual Arabic and English website?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I build bilingual sites with a proper right-to-left (RTL) Arabic layout, including Insights KSA's Arabic / English websites and the Arabic Shopify store for Dentelle Riyadh."}}, {"@type": "Question", "name": "Do you work with WooCommerce or Shopify?", "acceptedAnswer": {"@type": "Answer", "text": "Both. WooCommerce suits businesses that want full control on WordPress; Shopify suits shops that want a managed platform. I help you choose, then handle setup, products, payments and shipping."}}, {"@type": "Question", "name": "Can you make my existing website faster?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I audit the site with Google PageSpeed and Core Web Vitals, then fix images, caching, scripts, plugins and hosting so pages load faster on mobile."}}, {"@type": "Question", "name": "Do you work with clients outside Saudi Arabia?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I have built websites for clients in the UAE, the UK, the USA, Australia, Pakistan and more, and I work remotely across time zones."}}]}</script>
 </head>
 <body>
 <div class="scroll-bar" aria-hidden="true"></div>
@@ -472,7 +489,7 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#" aria-label="Waqar Azeem, back to top"><span class="mono">WA</span><span class="bname"><b>Waqar Azeem</b><small>WordPress &amp; Dashboards · Riyadh</small></span></a>
   <div class="links" id="navlinks">
-    <a href="#web">WordPress work</a><a href="#projects">Dashboards</a><a href="#help">What I bring</a><a href="#demo">Live demo</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+    <a href="#web">WordPress work</a><a href="#projects">Dashboards</a><a href="#services">Services</a><a href="#help">What I bring</a><a href="#demo">Live demo</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
     <a class="cta btn sm" href="#contact">Contact</a>
   </div>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
@@ -800,6 +817,20 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
   </div>
 </div></section>
 
+
+<section id="services"><div class="wrap">
+  <p class="eyebrow">Services</p>
+  <h2>WordPress services for businesses in Saudi Arabia and abroad</h2>
+  <p class="svc-lead">I'm a WordPress developer in Riyadh building fast, mobile-friendly websites and online stores for companies in Saudi Arabia, the UAE, the UK and beyond.</p>
+  <div class="svc-grid">
+    <a class="svc reveal" href="wordpress-developer-riyadh.html"><h3>WordPress website development</h3><p>Custom WordPress websites for companies, clinics, firms and agencies: custom themes, Elementor, forms and SEO-ready structure.</p><span>Read more →</span></a>
+    <a class="svc reveal d1" href="shopify-woocommerce-developer-saudi-arabia.html"><h3>WooCommerce &amp; Shopify stores</h3><p>Online stores with product setup, payment gateways, shipping and bilingual Arabic / English checkout.</p><span>Read more →</span></a>
+    <a class="svc reveal d2" href="website-speed-optimization.html"><h3>Website speed optimization</h3><p>Faster pages and better Core Web Vitals on mobile: images, caching, scripts, plugins and hosting.</p><span>Read more →</span></a>
+    <div class="svc reveal"><h3>Arabic RTL &amp; bilingual sites</h3><p>Proper right-to-left layouts, Arabic fonts and language switching for the Saudi and Gulf market.</p></div>
+    <div class="svc reveal d1"><h3>Landing pages</h3><p>Campaign landing pages for Google and social ads, built to load fast and turn visitors into leads.</p></div>
+    <div class="svc reveal d2"><h3>Maintenance &amp; hosting</h3><p>Updates, backups, security, cPanel / WHMCS, migrations and small changes after launch.</p></div>
+  </div>
+</div></section>
 <section id="demo"><div class="wrap">
   <p class="eyebrow">Try it</p>
   <h2>A live sample dashboard</h2>
@@ -909,6 +940,19 @@ Gross Margin % =
   </div>
 </div></section>
 
+
+<section id="faq"><div class="wrap">
+  <p class="eyebrow">FAQ</p>
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details class="reveal"><summary>How much does a WordPress website cost in Saudi Arabia?</summary><p>It depends on the number of pages, whether you need Arabic and English, an online store, or custom features. After a short call I send a fixed quote with the scope and timeline, so there are no surprises.</p></details>
+    <details class="reveal"><summary>How long does it take to build a WordPress website?</summary><p>A business website of 5 to 10 pages usually takes 1 to 3 weeks once the content is ready. An online store or a custom dashboard takes longer, depending on products and features.</p></details>
+    <details class="reveal"><summary>Can you build a bilingual Arabic and English website?</summary><p>Yes. I build bilingual sites with a proper right-to-left (RTL) Arabic layout, including Insights KSA's Arabic / English websites and the Arabic Shopify store for Dentelle Riyadh.</p></details>
+    <details class="reveal"><summary>Do you work with WooCommerce or Shopify?</summary><p>Both. WooCommerce suits businesses that want full control on WordPress; Shopify suits shops that want a managed platform. I help you choose, then handle setup, products, payments and shipping.</p></details>
+    <details class="reveal"><summary>Can you make my existing website faster?</summary><p>Yes. I audit the site with Google PageSpeed and Core Web Vitals, then fix images, caching, scripts, plugins and hosting so pages load faster on mobile.</p></details>
+    <details class="reveal"><summary>Do you work with clients outside Saudi Arabia?</summary><p>Yes. I have built websites for clients in the UAE, the UK, the USA, Australia, Pakistan and more, and I work remotely across time zones.</p></details>
+  </div>
+</div></section>
 <section id="contact"><div class="wrap">
   <div class="contact reveal">
     <p class="eyebrow" style="color:#48C2B3">Let's talk</p>
