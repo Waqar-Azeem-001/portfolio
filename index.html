@@ -472,6 +472,18 @@ a.svc:hover{border-color:#E07AB9;transform:translateY(-3px)}
 .faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:#C9B8F5;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 18px;color:var(--muted)}
+
+.dd{position:relative}
+.dd>a{color:#A9A7BC;text-decoration:none}.dd>a:hover{color:#fff}
+.dd-menu{position:absolute;top:100%;left:-16px;min-width:290px;padding:10px;background:#0A0A10;border:1px solid #1F1E2B;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);display:none;z-index:60}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
+nav .links .dd-menu a{color:#D9D7E6;padding:9px 12px;border-radius:9px;font-size:14.5px}
+nav .links .dd-menu a::after{display:none}
+nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
+@media(max-width:1000px){nav .links .dd{display:none}nav.open .links .dd{display:block}nav.open .dd-menu{position:static;display:grid;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 0 14px}nav.open .links .dd-menu a{font-size:15px;padding:10px 2px}}
+.foot-svc{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;width:100%;font-size:14px}
+.foot-svc b{color:#fff;font-weight:500;margin-right:4px}
+.foot-svc a{color:#9C9AB0;text-decoration:none}.foot-svc a:hover{color:#fff}
 </style>
 <script>document.documentElement.classList.add('js');
 function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=i.dataset.live}else i.remove()}</script>
@@ -489,7 +501,7 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#" aria-label="Waqar Azeem, back to top"><span class="mono">WA</span><span class="bname"><b>Waqar Azeem</b><small>WordPress &amp; Dashboards · Riyadh</small></span></a>
   <div class="links" id="navlinks">
-    <a href="#web">WordPress work</a><a href="#projects">Dashboards</a><a href="#services">Services</a><a href="#help">What I bring</a><a href="#demo">Live demo</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+    <a href="#web">WordPress work</a><a href="#projects">Dashboards</a><div class="dd"><a href="services.html">Services ▾</a><div class="dd-menu"><a href="services.html">All services</a><a href="wordpress-developer-riyadh.html">WordPress website development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify and WooCommerce store development</a><a href="website-speed-optimization.html">Website speed optimization</a><a href="arabic-rtl-website-development.html">Arabic &amp; bilingual RTL websites</a><a href="landing-page-design.html">Landing page design</a><a href="wordpress-maintenance-hosting.html">WordPress maintenance &amp; hosting</a></div></div><a href="#help">What I bring</a><a href="#demo">Live demo</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
     <a class="cta btn sm" href="#contact">Contact</a>
   </div>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
@@ -826,10 +838,11 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
     <a class="svc reveal" href="wordpress-developer-riyadh.html"><h3>WordPress website development</h3><p>Custom WordPress websites for companies, clinics, firms and agencies: custom themes, Elementor, forms and SEO-ready structure.</p><span>Read more →</span></a>
     <a class="svc reveal d1" href="shopify-woocommerce-developer-saudi-arabia.html"><h3>WooCommerce &amp; Shopify stores</h3><p>Online stores with product setup, payment gateways, shipping and bilingual Arabic / English checkout.</p><span>Read more →</span></a>
     <a class="svc reveal d2" href="website-speed-optimization.html"><h3>Website speed optimization</h3><p>Faster pages and better Core Web Vitals on mobile: images, caching, scripts, plugins and hosting.</p><span>Read more →</span></a>
-    <div class="svc reveal"><h3>Arabic RTL &amp; bilingual sites</h3><p>Proper right-to-left layouts, Arabic fonts and language switching for the Saudi and Gulf market.</p></div>
-    <div class="svc reveal d1"><h3>Landing pages</h3><p>Campaign landing pages for Google and social ads, built to load fast and turn visitors into leads.</p></div>
-    <div class="svc reveal d2"><h3>Maintenance &amp; hosting</h3><p>Updates, backups, security, cPanel / WHMCS, migrations and small changes after launch.</p></div>
+    <a class="svc reveal" href="arabic-rtl-website-development.html"><h3>Arabic RTL &amp; bilingual sites</h3><p>Proper right-to-left layouts, Arabic fonts and language switching for the Saudi and Gulf market.</p><span>Read more →</span></a>
+    <a class="svc reveal d1" href="landing-page-design.html"><h3>Landing pages</h3><p>Campaign landing pages for Google and social ads, built to load fast and turn visitors into leads.</p><span>Read more →</span></a>
+    <a class="svc reveal d2" href="wordpress-maintenance-hosting.html"><h3>Maintenance &amp; hosting</h3><p>Updates, backups, security, cPanel / WHMCS, migrations and small changes after launch.</p><span>Read more →</span></a>
   </div>
+  <p style="margin-top:24px"><a class="btn" href="services.html">View all services</a></p>
 </div></section>
 <section id="demo"><div class="wrap">
   <p class="eyebrow">Try it</p>
@@ -972,6 +985,7 @@ Gross Margin % =
 <a class="wa-float" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></a>
 <footer><div class="wrap foot">
   <div class="foot-id"><b>Waqar Azeem</b><span>WordPress Developer &amp; Custom Dashboard Builder · Riyadh</span></div>
+  <nav class="foot-svc" aria-label="Services"><b>Services</b><a href="services.html">All services</a><a href="wordpress-developer-riyadh.html">WordPress website development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify and WooCommerce store development</a><a href="website-speed-optimization.html">Website speed optimization</a><a href="arabic-rtl-website-development.html">Arabic &amp; bilingual RTL websites</a><a href="landing-page-design.html">Landing page design</a><a href="wordpress-maintenance-hosting.html">WordPress maintenance &amp; hosting</a></nav>
   <nav class="foot-links" aria-label="Footer">
     <a href="https://www.linkedin.com/in/waqar-azeem" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/Waqar-Azeem-001" target="_blank" rel="noopener">GitHub</a>
