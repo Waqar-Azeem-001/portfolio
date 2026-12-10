@@ -111,7 +111,7 @@ nav .links a.cta,nav .links a.cta:hover{color:var(--btn-fg)}
 
 /* hero */
 .hero{padding-block:72px 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.05;margin:12px 0 18px}
+.hero .headline{font-size:clamp(38px,6vw,60px);line-height:1.05;margin:12px 0 18px}
 .hero p.lead{font-size:19px;color:var(--muted);max-width:36ch;margin:0 0 28px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px}
 .facts{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:18px}
@@ -299,10 +299,11 @@ a{color:var(--accent)}
 /* gradient headings like E8 */
 section > .wrap > h2,.contact h2{display:table;background:linear-gradient(95deg,#EC80B8 0%,#F6E6F0 38%,#FFFFFF 50%,#B9C3FF 72%,#8C9DFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 section > .wrap > h2{font-size:clamp(32px,4.6vw,52px);line-height:1.08}
-.hero h1{font-size:clamp(32px,3.7vw,48px);line-height:1.12;font-weight:600;color:#fff;margin:14px 0 18px}
-.hero h1 .grad{background:linear-gradient(100deg,#FF8BC6,#B18CF6,#7FA0FF,#FF8BC6);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .headline{font-size:clamp(32px,3.7vw,48px);line-height:1.12;font-weight:600;color:#fff;margin:14px 0 18px}
+.hero .headline .grad{background:linear-gradient(100deg,#FF8BC6,#B18CF6,#7FA0FF,#FF8BC6);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{color:#CFCDDD;font-weight:300;font-size:17.5px;max-width:48ch}
 .hero .eyebrow{font-size:12px;letter-spacing:.18em}
+.hero h1.eyebrow{line-height:1.5;margin:0}
 .hero{grid-template-columns:1.25fr 1fr}
 /* nav */
 nav{z-index:50;background:rgba(0,0,0,.72);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -544,7 +545,7 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
   </div>
   <div class="hero-in">
     <h1 class="eyebrow"><i class="dot" aria-hidden="true"></i> WordPress Developer · Riyadh · Available now</h1>
-    <h2>I build WordPress sites, online stores and custom <span class="rot" id="rot"><span class="grad on">dashboards</span><span class="grad" aria-hidden="true">websites</span><span class="grad" aria-hidden="true">web tools</span><span class="grad" aria-hidden="true">portals</span></span> people use.</h2>
+    <h2 class="headline">I build WordPress sites, online stores and custom <span class="rot" id="rot"><span class="grad on">dashboards</span><span class="grad" aria-hidden="true">websites</span><span class="grad" aria-hidden="true">web tools</span><span class="grad" aria-hidden="true">portals</span></span> people use.</h2>
     <p class="lead">WordPress developer with 7+ years and 240+ websites and stores delivered. At Insights KSA in Riyadh I build custom dashboards, calculators and client portals. Data analysis is my growing second skill: I'm IBM certified and build real data projects, though I haven't yet held a dedicated data analyst job.</p>
     <div class="actions">
       <a class="btn" href="#web">See my work</a>
