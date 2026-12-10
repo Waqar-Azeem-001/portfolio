@@ -66,7 +66,7 @@ nav .links>a:hover,.dd>a:hover{color:#fff}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
 .dd-menu a{color:#D9D7E6;text-decoration:none;padding:9px 12px;border-radius:9px;font-size:14.5px}
 .dd-menu a:hover,.dd-menu a[aria-current]{background:rgba(224,122,185,.12);color:#fff}
-@media(max-width:760px){nav .links .hide-m{display:none}.dd-menu{display:none!important}}
+
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;padding-block:36px 20px}
 .fcols b{color:#fff;font-weight:500;display:block;margin-bottom:10px}
 .fcols a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
@@ -93,10 +93,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 @media(max-width:900px){.foot2{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 @media(max-width:520px){.foot2{grid-template-columns:1fr 1fr;gap:30px 20px;padding-bottom:96px}.fcontact{grid-column:1/-1}.fbar{flex-direction:column;align-items:flex-start}}
 footer{padding-block:0}
+
+/* shared header */
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+nav b{font-family:'Outfit',Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:.02em}
+nav .links{display:flex;align-items:center;gap:20px;font-size:14px}
+nav .links a{color:#A9A7BC;text-decoration:none}
+nav .links a:hover{color:#fff}
+nav .links a.cta{background:#fff;color:#000;border-color:#fff}
+nav .links a.cta:hover{color:#000}
+nav .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+nav .mono{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:'Outfit',Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#0B0B12;background:linear-gradient(135deg,#EC80B8,#F6E6F0 45%,#B9C3FF 70%,#8C9DFF)}
+nav .bname{display:grid;line-height:1.15}
+nav .bname small{font-size:11.5px;color:#8F8DA6;letter-spacing:.02em}
+nav .links a:not(.cta){position:relative;padding-block:6px}
+nav .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#EC80B8,#8C9DFF);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav .links a:not(.cta):hover::after,nav .links a.active::after{transform:scaleX(1)}
+nav .links a.active{color:#fff}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#EC80B8,#B9C3FF,#8C9DFF);pointer-events:none}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;cursor:pointer;padding:0;place-items:center;align-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;margin:0 auto;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1000px){nav .links a:not(.cta){display:none}}
+@media(max-width:1000px){.burger{display:grid}
+  nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 18px;background:#05050A;border-bottom:1px solid rgba(255,255,255,.08);display:none}
+  nav.open .links{display:flex}
+  nav.open .links a:not(.cta){display:block;padding:13px 2px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+  nav .links a:not(.cta)::after{display:none}
+  nav .links a.cta{margin-top:14px;justify-content:center}
+}
+@media(max-width:420px){nav .bname small{display:none}}
+.dd{position:relative}
+.dd>a{color:#A9A7BC;text-decoration:none}.dd>a:hover{color:#fff}
+.dd-menu{position:absolute;top:100%;left:-16px;min-width:290px;padding:10px;background:#0A0A10;border:1px solid #1F1E2B;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);display:none;z-index:60}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
+nav .links .dd-menu a{color:#D9D7E6;padding:9px 12px;border-radius:9px;font-size:14.5px}
+nav .links .dd-menu a::after{display:none}
+nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
+@media(max-width:1000px){nav .links .dd{display:none}nav.open .links .dd{display:block}nav.open .dd-menu{position:static;display:grid;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 0 14px}nav.open .links .dd-menu a{font-size:15px;padding:10px 2px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ItemList", "name": "Web development services by Waqar Azeem", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://waqar-azeem-001.github.io/portfolio/wordpress-developer-riyadh.html", "name": "WordPress website development"}, {"@type": "ListItem", "position": 2, "url": "https://waqar-azeem-001.github.io/portfolio/shopify-woocommerce-developer-saudi-arabia.html", "name": "Shopify and WooCommerce store development"}, {"@type": "ListItem", "position": 3, "url": "https://waqar-azeem-001.github.io/portfolio/website-speed-optimization.html", "name": "Website speed optimization"}, {"@type": "ListItem", "position": 4, "url": "https://waqar-azeem-001.github.io/portfolio/arabic-rtl-website-development.html", "name": "Arabic & bilingual RTL websites"}, {"@type": "ListItem", "position": 5, "url": "https://waqar-azeem-001.github.io/portfolio/landing-page-design.html", "name": "Landing page design"}, {"@type": "ListItem", "position": 6, "url": "https://waqar-azeem-001.github.io/portfolio/wordpress-maintenance-hosting.html", "name": "WordPress maintenance & hosting"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://waqar-azeem-001.github.io/portfolio/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://waqar-azeem-001.github.io/portfolio/services.html"}]}]}</script>
 </head><body>
-<nav><div class="wrap"><a class="brand" href="./">Waqar Azeem<small>WordPress Developer · Riyadh</small></a><div class="links"><a class="hide-m" href="./#web">Work</a><div class="dd"><a href="services.html">Services ▾</a><div class="dd-menu"><a href="services.html">All services</a><a href="wordpress-developer-riyadh.html">WordPress website development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify and WooCommerce store development</a><a href="website-speed-optimization.html">Website speed optimization</a><a href="arabic-rtl-website-development.html">Arabic &amp; bilingual RTL websites</a><a href="landing-page-design.html">Landing page design</a><a href="wordpress-maintenance-hosting.html">WordPress maintenance &amp; hosting</a></div></div><a class="hide-m" href="./#experience">Experience</a><a class="btn sm" href="./#contact">Contact</a></div></div></nav>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="Waqar Azeem, home"><span class="mono">WA</span><span class="bname"><b>Waqar Azeem</b><small>WordPress &amp; Dashboards · Riyadh</small></span></a>
+  <div class="links" id="navlinks">
+    <a href="./#web">WordPress work</a><a href="./#projects">Dashboards</a><div class="dd"><a href="services.html">Services ▾</a><div class="dd-menu"><a href="services.html">All services</a><a href="wordpress-developer-riyadh.html">WordPress website development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify and WooCommerce store development</a><a href="website-speed-optimization.html">Website speed optimization</a><a href="arabic-rtl-website-development.html">Arabic &amp; bilingual RTL websites</a><a href="landing-page-design.html">Landing page design</a><a href="wordpress-maintenance-hosting.html">WordPress maintenance &amp; hosting</a></div></div><a href="./#help">What I bring</a><a href="./#demo">Live demo</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a>
+    <a class="cta btn sm" href="./#contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+</div><i class="nav-progress" id="navprog"></i></nav>
 <header class="hero"><div class="wrap">
 <p class="crumb"><a href="./">Portfolio</a> › Services</p>
 <p class="eyebrow" style="margin-top:26px">Services</p>
@@ -126,4 +174,5 @@ footer{padding-block:0}
 </div></footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'',ev=null;if(/\.pdf$/i.test(h))ev='cv_download';else if(/wa\.me/.test(h))ev='whatsapp_click';else if(/linkedin\.com/.test(h))ev='linkedin_click';else if(/^mailto:/.test(h))ev='email_click';else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)ev='project_click';if(ev)gtag('event',ev,{link_url:h,page_type:'service'});},true);</script>
+<script>(function(){var nav=document.getElementById('nav'),b=document.getElementById('burger'),bar=document.getElementById('navprog');if(!nav)return;b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);});nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});function s(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}addEventListener('scroll',s,{passive:true});s();})();</script>
 </body></html>
