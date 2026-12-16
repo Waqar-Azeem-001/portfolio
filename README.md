@@ -2,7 +2,7 @@
 
 WordPress developer with 8+ years of experience and 240+ websites and online stores delivered, 132 of them still live in 9 countries. Currently Senior Web Developer at Insights KSA in Riyadh, building bilingual Arabic / English websites, custom dashboards, calculators and client portals.
 
-**Live site:** https://waqar-azeem-001.github.io/portfolio/
+**Live site:** https://waqarazeem.dev/
 
 ## What I do
 - WordPress websites: custom themes and plugins, Elementor, speed, SEO basics and security
