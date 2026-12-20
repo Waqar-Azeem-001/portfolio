@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KP22CD7T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Power BI &amp; Data Dashboards | Waqar Azeem</title>
+<meta name="description" content="Power BI and data work by Waqar Azeem in Riyadh: Power Query, star-schema data models, DAX and finance dashboards, plus live data dashboards built for the web.">
+<link rel="alternate" hreflang="en" href="https://waqarazeem.dev/power-bi">
+<link rel="alternate" hreflang="x-default" href="https://waqarazeem.dev/power-bi">
+<link rel="canonical" href="https://waqarazeem.dev/power-bi">
+<meta property="og:type" content="website"><meta property="og:url" content="https://waqarazeem.dev/power-bi"><meta property="og:title" content="Power BI &amp; Data Dashboards | Waqar Azeem"><meta property="og:description" content="Power BI and data work by Waqar Azeem in Riyadh: Power Query, star-schema data models, DAX and finance dashboards, plus live data dashboards built for the web."><meta property="og:image" content="https://waqarazeem.dev/img/og-portfolio.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#000;--panel:#0A0A10;--fg:#F3F2F7;--muted:#A3A1B6;--line:#1F1E2B;--accent:#E07AB9;--soft:#C9B8F5;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 'Outfit',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:300}
+a{color:var(--soft)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{color:#fff;text-decoration:none;font-weight:600}
+.brand small{display:block;color:var(--muted);font-weight:300;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:400}
+.btn.solid{background:#fff;color:#000;border-color:#fff}
+.btn.sm{padding:8px 16px;font-size:14.5px}
+.crumb{font-size:14px;color:var(--muted);margin:28px 0 0}
+.crumb a{color:var(--muted)}
+header.hero{padding-block:28px 56px}
+.eyebrow{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);font-weight:500;margin:0 0 14px}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 18px;max-width:22ch;background:linear-gradient(95deg,#EC80B8 0%,#F6E6F0 38%,#fff 50%,#B9C3FF 72%,#8C9DFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#D9D7E6;max-width:64ch;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px 48px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:34px;font-weight:600;color:#fff;line-height:1.1}
+.stats span{color:var(--muted);font-size:14.5px}
+section{padding-block:48px;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;font-weight:600;margin:0 0 24px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:500;color:#fff}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.work{display:grid;gap:0}
+.work div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.work b{color:#fff;font-weight:500}
+.work p{margin:0;color:var(--muted)}
+@media(max-width:640px){.work div{grid-template-columns:1fr}}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:28px;font-weight:600;color:var(--accent);margin-bottom:6px}
+ol.steps b{color:#fff;font-weight:500;display:block}
+ol.steps span{color:var(--muted);font-size:15px}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 22px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:500;font-size:17px;color:#fff;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:var(--soft)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--muted)}
+.cta{background:radial-gradient(120% 140% at 0% 0%,rgba(224,122,185,.22),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(140,157,255,.2),transparent 55%),var(--panel);border:1px solid var(--line);border-radius:22px;padding:36px clamp(20px,4vw,44px)}
+.cta p{color:#D9D7E6;max-width:60ch}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+nav .links{display:flex;align-items:center;gap:22px;font-size:14.5px}
+nav .links>a,.dd>a{color:#A9A7BC;text-decoration:none}
+nav .links>a:hover,.dd>a:hover{color:#fff}
+.dd{position:relative}
+.dd-menu{position:absolute;top:100%;left:-16px;min-width:290px;padding:10px;background:#0A0A10;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);display:none}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
+.dd-menu a{color:#D9D7E6;text-decoration:none;padding:9px 12px;border-radius:9px;font-size:14.5px}
+.dd-menu a:hover,.dd-menu a[aria-current]{background:rgba(224,122,185,.12);color:#fff}
+
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;padding-block:36px 20px}
+.fcols b{color:#fff;font-weight:500;display:block;margin-bottom:10px}
+.fcols a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.fcols a:hover{color:#fff}
+footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.foot2,.wrap.foot2,.wrap.foot2{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.2fr;gap:36px 40px;padding-block:56px 28px}
+.fcol{display:flex;flex-direction:column;gap:10px;position:static;background:none;backdrop-filter:none;border:0;z-index:auto;font-size:14px}
+.fcol b{font-family:'Outfit',Arial,sans-serif;color:#fff;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.fcol a{color:#A9A7BC;text-decoration:none;width:fit-content;transition:color .2s}
+.fcol a:hover{color:#fff}
+.floc{color:#6F6D84}
+.fbrand p{margin:4px 0 6px;color:#A9A7BC;line-height:1.6;max-width:300px}
+.fcol .fb-name{display:flex;align-items:center;gap:11px}
+.fcol .fb-name b{font-size:18px;letter-spacing:.02em;text-transform:none;margin:0}
+.fb-name .mono{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:'Outfit',Arial,sans-serif;font-weight:700;font-size:14px;color:#0B0B12;background:linear-gradient(135deg,#EC80B8,#F6E6F0 45%,#B9C3FF 70%,#8C9DFF)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#CFCDE0}
+.avail i{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.15)}
+.fcol .fb-wa{margin-top:6px;padding:9px 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#fff}
+.fcol .fb-wa:hover{border-color:transparent;background:linear-gradient(90deg,#EC80B8,#8C9DFF);color:#0B0B12}
+.fbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-size:13px}
+.fbar .ftop{color:#A9A7BC;text-decoration:none}.fbar .ftop:hover{color:#fff}
+@media(max-width:900px){.foot2{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:520px){.foot2{grid-template-columns:1fr 1fr;gap:30px 20px;padding-bottom:96px}.fcontact{grid-column:1/-1}.fbar{flex-direction:column;align-items:flex-start}}
+footer{padding-block:0}
+
+/* shared header */
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+nav b{font-family:'Outfit',Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:.02em}
+nav .links{display:flex;align-items:center;gap:20px;font-size:14px}
+nav .links a{color:#A9A7BC;text-decoration:none}
+nav .links a:hover{color:#fff}
+nav .links a.cta{background:#fff;color:#000;border-color:#fff}
+nav .links a.cta:hover{color:#000}
+nav .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+nav .mono{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:'Outfit',Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#0B0B12;background:linear-gradient(135deg,#EC80B8,#F6E6F0 45%,#B9C3FF 70%,#8C9DFF)}
+nav .bname{display:grid;line-height:1.15}
+nav .bname small{font-size:11.5px;color:#8F8DA6;letter-spacing:.02em}
+nav .links a:not(.cta){position:relative;padding-block:6px}
+nav .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#EC80B8,#8C9DFF);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav .links a:not(.cta):hover::after,nav .links a.active::after{transform:scaleX(1)}
+nav .links a.active{color:#fff}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#EC80B8,#B9C3FF,#8C9DFF);pointer-events:none}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;cursor:pointer;padding:0;place-items:center;align-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;margin:0 auto;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1000px){nav .links a:not(.cta){display:none}}
+@media(max-width:1000px){.burger{display:grid}
+  nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 18px;background:#05050A;border-bottom:1px solid rgba(255,255,255,.08);display:none}
+  nav.open .links{display:flex}
+  nav.open .links a:not(.cta){display:block;padding:13px 2px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+  nav .links a:not(.cta)::after{display:none}
+  nav .links a.cta{margin-top:14px;justify-content:center}
+}
+@media(max-width:420px){nav .bname small{display:none}}
+.dd{position:relative}
+.dd>a{color:#A9A7BC;text-decoration:none}.dd>a:hover{color:#fff}
+.dd-menu{position:absolute;top:100%;left:-16px;min-width:290px;padding:10px;background:#0A0A10;border:1px solid #1F1E2B;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);display:none;z-index:60}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
+nav .links .dd-menu a{color:#D9D7E6;padding:9px 12px;border-radius:9px;font-size:14.5px}
+nav .links .dd-menu a::after{display:none}
+nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
+@media(max-width:1000px){nav .links .dd{display:none}nav.open .links .dd{display:block}nav.open .dd-menu{position:static;display:grid;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 0 14px}nav.open .links .dd-menu a{font-size:15px;padding:10px 2px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Website speed optimization", "description": "Website speed optimization for WordPress, WooCommerce and Shopify: PageSpeed and Core Web Vitals audits, image compression, caching, script and plugin cleanup, hosting fixes.", "url": "https://waqarazeem.dev/power-bi", "areaServed": ["Saudi Arabia", "United Arab Emirates", "United Kingdom", "United States", "Pakistan"], "provider": {"@type": "Person", "@id": "https://waqarazeem.dev/#person", "name": "Waqar Azeem", "jobTitle": "WordPress Developer", "url": "https://waqarazeem.dev/", "telephone": "+966558720153", "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my WordPress website slow?", "acceptedAnswer": {"@type": "Answer", "text": "The usual causes are large images, too many plugins, heavy page builders, no caching and slow hosting. An audit shows which ones apply to your site."}}, {"@type": "Question", "name": "Will speed optimization improve my Google ranking?", "acceptedAnswer": {"@type": "Answer", "text": "Page speed and Core Web Vitals are part of Google's ranking signals, and faster pages keep visitors longer, so it usually helps, although content and links matter too."}}, {"@type": "Question", "name": "Do you work on Shopify speed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On Shopify I focus on theme code, apps, images and third-party scripts, since hosting is managed by Shopify."}}, {"@type": "Question", "name": "Will optimization break my website?", "acceptedAnswer": {"@type": "Answer", "text": "I take a full backup first and test changes on a staging copy where possible, so the live site keeps working."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://waqarazeem.dev/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://waqarazeem.dev/services.html"}, {"@type": "ListItem", "position": 3, "name": "Website speed optimization", "item": "https://waqarazeem.dev/power-bi"}]}]}</script>
+<style>@media (min-width:1001px){nav .links{gap:16px}nav .links a{white-space:nowrap}}.lang-switch{font-weight:600;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px!important;line-height:1.3}.lang-switch::after{display:none!important}@media (max-width:1000px){.lang-switch{align-self:flex-start;margin:6px 0}}</style>
+<style>
+.pb-feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.pb-feat{grid-template-columns:minmax(0,1fr)}}
+.pb-shot img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid rgba(127,127,127,.25)}
+.pb-tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.pb-tags span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.35)}
+.pb-phase{margin:14px 0}.pb-phase b{display:block;margin-bottom:6px}.pb-phase ul{margin:0;padding-left:20px}.pb-phase li{margin:4px 0}
+.pb-badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(242,200,17,.18);margin-left:6px;vertical-align:middle}
+.pb-badge.done{background:rgba(37,211,102,.18)}
+.pb-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pb-dash .card img{width:100%;height:auto;border-radius:10px;margin-bottom:12px;display:block}
+.pb-note{font-size:14px;opacity:.75;margin-top:10px}
+</style>
+</head><body>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="Waqar Azeem, home"><span class="mono">WA</span><span class="bname"><b>Waqar Azeem</b><small>WordPress &amp; Dashboards · Riyadh</small></span></a>
+  <div class="links" id="navlinks">
+    <a href="./#web">WordPress work</a><a href="./#projects">Dashboards</a><a href="power-bi">Power BI</a><div class="dd"><a href="services.html">Services ▾</a><div class="dd-menu"><a href="services.html">All services</a><a href="wordpress-developer-riyadh.html">WordPress website development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify and WooCommerce store development</a><a href="website-speed-optimization.html">Website speed optimization</a><a href="arabic-rtl-website-development.html">Arabic &amp; bilingual RTL websites</a><a href="landing-page-design.html">Landing page design</a><a href="wordpress-maintenance-hosting.html">WordPress maintenance &amp; hosting</a></div></div><a href="./#help">What I bring</a><a href="./#demo">Live demo</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a>
+    <a class="lang-switch" href="ar/" lang="ar" hreflang="ar">عربي</a>
+    <a class="cta btn sm" href="./#contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+</div><i class="nav-progress" id="navprog"></i></nav>
+<header class="hero"><div class="wrap">
+<p class="crumb"><a href="./">Portfolio</a> › Power BI &amp; data</p>
+<p class="eyebrow" style="margin-top:26px">Power BI · Power Query · DAX · SQL · Excel</p>
+<h1>Power BI and data dashboards</h1>
+<p class="lead">I have built dashboards for websites for years. Now I build them in Power BI too: cleaning messy finance data in Power Query, modelling it as a star schema and writing DAX for the numbers managers ask for. This page shows my Power BI work and the data projects behind it.</p>
+<div class="ctas"><a class="btn solid" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20Power%20BI%20work" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn" href="#alnoor">See the Power BI project</a></div>
+<div class="stats"><div><b>28,000+</b><span>GL lines cleaned in Power Query</span></div><div><b>4</b><span>data dashboards live or delivered</span></div><div><b>IBM</b><span>Data Analyst Professional Certificate</span></div></div>
+</div></header>
+
+<section id="alnoor"><div class="wrap">
+<p class="eyebrow">Power BI · Finance · Practice project</p>
+<h2>Al-Noor Finance Analytics</h2>
+<div class="pb-feat">
+ <div class="pb-shot"><img src="img/alnoor-powerbi.webp" alt="Al-Noor Finance Analytics Power BI project: star schema with GL actuals and budget facts, date, account and branch dimensions" width="1200" height="628" loading="lazy"></div>
+ <div>
+  <p>An end-to-end Power BI finance build on <b>simulated General Ledger data</b> for a 4-branch Saudi trading company (Riyadh, Jeddah, Dammam, Makkah), worked scenario by scenario from raw ERP exports to a P&amp;L dashboard.</p>
+  <div class="pb-tags"><span>Power Query</span><span>Star schema</span><span>DAX</span><span>Hijri calendar</span><span>RLS</span></div>
+  <div class="pb-phase"><b>Phase 1: Data model <span class="pb-badge done">Done</span></b>
+   <ul>
+    <li>Cleaned and combined 28,000+ GL lines from Excel and CSV: ERP title and footer rows, text amounts like "SAR 1,234.50", signed amounts split into debit and credit, and a dynamic append of yearly sheets</li>
+    <li>Removed 145 duplicate lines by business key and standardised cost-center codes</li>
+    <li>Unpivoted a 24-month budget into 1,170 rows</li>
+    <li>Date table with the Hijri (Umm Al-Qura) calendar, a Ramadan flag and the Saudi Friday–Saturday weekend</li>
+    <li>Found an unmapped GL account (SAR 66.8K) with a Left Anti merge and flagged it instead of deleting it</li>
+    <li>Star schema with 2 facts and 3 dimensions, checked against control totals: debit = credit = SAR 1,405,534,656.49</li>
+   </ul></div>
+  <div class="pb-phase"><b>Phase 2: Reporting <span class="pb-badge">In progress</span></b>
+   <ul>
+    <li>P&amp;L in DAX, gross margin and year-on-year growth</li>
+    <li>Budget vs actual by branch and cost center</li>
+    <li>Row-level security so each branch manager sees only their branch</li>
+    <li>Final dashboard pages for management</li>
+   </ul></div>
+  <p class="pb-note">Practice project on simulated data, not a client engagement.</p>
+ </div>
+</div>
+</div></section>
+
+<section><div class="wrap"><h2>What I do in Power BI</h2><div class="grid">
+<div class="card"><h3>Power Query cleaning</h3><p>Turning messy ERP and Excel exports into clean tables: header and footer rows, text amounts, duplicates, unpivoting budgets and appending yearly files.</p></div>
+<div class="card"><h3>Data modelling</h3><p>Star schemas with fact and dimension tables, the right relationships, and totals checked against the source before any chart is built.</p></div>
+<div class="card"><h3>DAX measures</h3><p>P&amp;L lines, margins, year-on-year growth and budget vs actual, written as measures that work in every filter.</p></div>
+<div class="card"><h3>Saudi calendar</h3><p>Hijri dates, Ramadan periods and the Friday–Saturday weekend in the date table, so Saudi seasonality shows up correctly.</p></div>
+<div class="card"><h3>Data checks</h3><p>Control totals, unmatched accounts and duplicate checks, flagged so finance can fix them at the source.</p></div>
+<div class="card"><h3>Excel and SQL</h3><p>Pivot tables, lookups and SQL queries for revenue, VAT and growth by branch, from the IBM Data Analyst certificate and daily work.</p></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Data dashboards I have built for the web</h2>
+<p class="lead" style="max-width:760px">Before Power BI, I built these interactive dashboards with JavaScript inside WordPress, so they open for anyone without a Power BI licence.</p>
+<div class="pb-dash">
+<div class="card"><img src="img/budget-2027.webp" alt="Saudi Arabia Budget 2027 dashboard" loading="lazy"><h3>Saudi Arabia Budget Dashboard 2027</h3><p>Live on insightss.co: revenue, spending, deficit and sector spending by year, in English and Arabic.</p><p><a href="https://insightss.co/saudi-budget-brief-2027/" target="_blank" rel="noopener">View live ↗</a></p></div>
+<div class="card"><img src="img/fiscal.webp" alt="Saudi Arabia Fiscal Dashboard 2024 to 2026" loading="lazy"><h3>Saudi Arabia Fiscal Dashboard 2024–2026</h3><p>Ministry of Finance tables turned into one view of revenue, spending, debt and reserves.</p><p class="pb-note">Private client project</p></div>
+<div class="card"><img src="img/realestate.webp" alt="Real estate investment dashboard" loading="lazy"><h3>Real Estate Investment Dashboard</h3><p>Returns, cash flow and scenarios for a property investment, with illustrative data.</p><p><a href="https://globalsystems.pk/demo/index.html" target="_blank" rel="noopener">View demo ↗</a></p></div>
+<div class="card"><img src="img/zones.webp" alt="Saudi development zones map" loading="lazy"><h3>Saudi Development Zones Map</h3><p>Interactive map of Saudi economic and development zones.</p><p><a href="https://globalsystems.pk/saudia/" target="_blank" rel="noopener">View demo ↗</a></p></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Next Power BI projects</h2>
+<p class="lead" style="max-width:760px">Planned builds, each on public or simulated Saudi data. They will be added here as they are finished.</p>
+<div class="grid">
+<div class="card"><h3>Saudi retail sales and Ramadan <span class="pb-badge">Planned</span></h3><p>Sales by branch, category and Hijri month, showing how Ramadan and Eid change demand.</p></div>
+<div class="card"><h3>Online store analytics <span class="pb-badge">Planned</span></h3><p>WooCommerce and Shopify orders: conversion, average order value, mada vs Tabby vs Tamara, and repeat customers.</p></div>
+<div class="card"><h3>HR and Saudization <span class="pb-badge">Planned</span></h3><p>Headcount, attrition and Saudization ratio by department, with targets.</p></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta"><p class="eyebrow">Let's talk</p><h2>Looking for a Power BI or dashboard developer?</h2><p>I am in Riyadh, available to join immediately, and preparing for the PL-300 Power BI exam. WhatsApp: <b>+966 55 872 0153</b>, or email <b>waqarazeem54@gmail.com</b>.</p><div class="ctas"><a class="btn solid" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20Power%20BI%20work" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn" href="Waqar-Azeem-CV-WordPress-Developer.pdf">Download CV</a></div></div></div></section>
+<footer><div class="wrap foot2">
+  <div class="fcol fbrand">
+    <a class="fb-name" href="./"><span class="mono">WA</span><b>Waqar Azeem</b></a>
+    <p>WordPress developer &amp; custom dashboard builder in Riyadh. 8+ years, 240+ websites and stores delivered.</p>
+    <span class="avail"><i></i>Available to join immediately</span>
+    <a class="fb-wa" href="https://wa.me/966558720153" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+  </div>
+  <nav class="fcol" aria-label="Work"><b>Work</b>
+    <a href="./#web">WordPress work</a><a href="./#projects">Dashboards</a><a href="power-bi">Power BI</a><a href="./#demo">Live demo</a><a href="./#experience">Experience</a><a href="Waqar-Azeem-CV-WordPress-Developer.pdf">Download CV</a>
+  </nav>
+  <nav class="fcol" aria-label="Services"><b>Services</b>
+    <a href="services.html">All services</a><a href="wordpress-developer-riyadh.html">WordPress development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify &amp; WooCommerce</a><a href="arabic-rtl-website-development.html">Arabic RTL websites</a><a href="website-speed-optimization.html">Speed optimization</a><a href="landing-page-design.html">Landing pages</a><a href="wordpress-maintenance-hosting.html">Maintenance &amp; hosting</a>
+  </nav>
+  <div class="fcol fcontact"><b>Contact</b>
+    <a href="https://wa.me/966558720153" target="_blank" rel="noopener">+966 55 872 0153</a><a href="mailto:waqarazeem54@gmail.com">waqarazeem54@gmail.com</a><a href="https://www.linkedin.com/in/waqar-azeem" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Waqar-Azeem-001" target="_blank" rel="noopener">GitHub</a><span class="floc">Riyadh, Saudi Arabia</span>
+  </div>
+  <div class="fbar"><small>© <span id="yr">2026</span> Waqar Azeem. All rights reserved.</small><a href="#" class="ftop">Back to top ↑</a></div>
+</div></footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'',ev=null;if(/\.pdf$/i.test(h))ev='cv_download';else if(/wa\.me/.test(h))ev='whatsapp_click';else if(/linkedin\.com/.test(h))ev='linkedin_click';else if(/^mailto:/.test(h))ev='email_click';else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)ev='project_click';if(ev)gtag('event',ev,{link_url:h,page_type:'power_bi'});},true);</script>
+<script>(function(){var nav=document.getElementById('nav'),b=document.getElementById('burger'),bar=document.getElementById('navprog');if(!nav)return;b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);});nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});function s(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}addEventListener('scroll',s,{passive:true});s();})();</script>
+</body></html>
