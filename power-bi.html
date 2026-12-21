@@ -4,11 +4,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Power BI &amp; Data Dashboards | Waqar Azeem</title>
-<meta name="description" content="Power BI and data work by Waqar Azeem in Riyadh: Power Query, star-schema data models, DAX and finance dashboards, plus live data dashboards built for the web.">
+<meta name="description" content="Power BI and data work by Waqar Azeem in Riyadh: Power Query, star-schema data models, DAX, finance, retail, e-commerce and HR dashboards on Saudi data, plus live data dashboards built for the web.">
 <link rel="alternate" hreflang="en" href="https://waqarazeem.dev/power-bi">
 <link rel="alternate" hreflang="x-default" href="https://waqarazeem.dev/power-bi">
 <link rel="canonical" href="https://waqarazeem.dev/power-bi">
-<meta property="og:type" content="website"><meta property="og:url" content="https://waqarazeem.dev/power-bi"><meta property="og:title" content="Power BI &amp; Data Dashboards | Waqar Azeem"><meta property="og:description" content="Power BI and data work by Waqar Azeem in Riyadh: Power Query, star-schema data models, DAX and finance dashboards, plus live data dashboards built for the web."><meta property="og:image" content="https://waqarazeem.dev/img/og-portfolio.jpg?v=2">
+<meta property="og:type" content="website"><meta property="og:url" content="https://waqarazeem.dev/power-bi"><meta property="og:title" content="Power BI &amp; Data Dashboards | Waqar Azeem"><meta property="og:description" content="Power BI and data work by Waqar Azeem in Riyadh: Power Query, star-schema data models, DAX, finance, retail, e-commerce and HR dashboards on Saudi data, plus live data dashboards built for the web."><meta property="og:image" content="https://waqarazeem.dev/img/og-portfolio.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
 <style>
@@ -148,6 +148,9 @@ nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
 .pb-badge.done{background:rgba(37,211,102,.18)}
 .pb-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .pb-dash .card img{width:100%;height:auto;border-radius:10px;margin-bottom:12px;display:block}
+.pb-proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin:34px 0;padding-top:30px;border-top:1px solid var(--line)}
+@media(max-width:900px){.pb-proj{grid-template-columns:minmax(0,1fr)}}
+.pb-proj h3{margin-top:0}.pb-find{margin:10px 0 12px;padding-left:20px}.pb-find li{margin:5px 0}
 .pb-note{font-size:14px;opacity:.75;margin-top:10px}
 </style>
 </head><body>
@@ -167,7 +170,7 @@ nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
 <h1>Power BI and data dashboards</h1>
 <p class="lead">I have built dashboards for websites for years. Now I build them in Power BI too: cleaning messy finance data in Power Query, modelling it as a star schema and writing DAX for the numbers managers ask for. This page shows my Power BI work and the data projects behind it.</p>
 <div class="ctas"><a class="btn solid" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20Power%20BI%20work" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn" href="#alnoor">See the Power BI project</a></div>
-<div class="stats"><div><b>28,000+</b><span>GL lines cleaned in Power Query</span></div><div><b>4</b><span>data dashboards live or delivered</span></div><div><b>IBM</b><span>Data Analyst Professional Certificate</span></div></div>
+<div class="stats"><div><b>28,000+</b><span>GL lines cleaned in Power Query</span></div><div><b>3</b><span>Power BI dashboards on Saudi data</span></div><div><b>4</b><span>web dashboards live or delivered</span></div><div><b>IBM</b><span>Data Analyst Professional Certificate</span></div></div>
 </div></header>
 
 <section id="alnoor"><div class="wrap">
@@ -199,6 +202,40 @@ nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
 </div>
 </div></section>
 
+<section id="dashboards"><div class="wrap">
+<p class="eyebrow">Power BI · Saudi data · Practice projects</p>
+<h2>Three Power BI dashboards on Saudi business questions</h2>
+<p class="lead" style="max-width:760px">Each one starts from raw CSV files, goes through Power Query and a data model with DAX measures, and ends in one dashboard page. The numbers are checked against the source files before publishing.</p>
+<div class="pb-proj">
+ <div class="pb-shot"><img src="img/pbi-retail-ramadan.webp" alt="Saudi retail sales and Ramadan Power BI dashboard: net sales, year-on-year growth, sales by month, season uplift, stores against target, payment methods and categories" width="1094" height="615" loading="lazy"></div>
+ <div>
+  <h3>Saudi retail sales and Ramadan <span class="pb-badge done">Done</span></h3>
+  <p>76,437 sales lines across 8 stores in Riyadh, Jeddah, Dammam, Makkah and Khobar, January 2024 to November 2026. The question: how much do Ramadan, Eid and other Saudi seasons change daily sales, and which stores hit their targets?</p>
+  <ul class="pb-find"><li>Eid al-Fitr days sell about 82% more per day than a normal day, White Friday about 66%, Ramadan about 32%</li><li>January–November 2026 is up 9.7% on the same months of 2025</li><li>Year-on-year growth compares the same months only, so a part year is not compared with a full year</li><li>Stores land within 1% of their monthly targets overall</li></ul>
+  <div class="pb-tags"><span>Star schema</span><span>Date table with Ramadan and Eid</span><span>DAX: season uplift, YoY, vs target</span></div>
+ </div>
+</div>
+<div class="pb-proj">
+ <div class="pb-shot"><img src="img/pbi-online-store.webp" alt="Online store analytics Power BI dashboard: revenue, orders, average order value, conversion rate, shopping funnel, cancel rate by payment method and orders by hour" width="1094" height="615" loading="lazy"></div>
+ <div>
+  <h3>Online store analytics <span class="pb-badge done">Done</span></h3>
+  <p>55,259 orders and 106,367 order lines from a simulated Saudi online store, January 2025 to November 2026, plus daily website sessions. The question: where do shoppers drop off, how do they pay, and do they come back?</p>
+  <ul class="pb-find"><li>2.63% of sessions turn into orders; the funnel shows each step from session to order</li><li>Tabby and Tamara (buy now, pay later) are 23.7% of orders and have the highest average order value</li><li>Cash on delivery orders are cancelled about 2.5 times as often as card and mada orders (12.6% vs about 5%)</li><li>44.9% of customers order more than once, and orders build through the evening</li></ul>
+  <div class="pb-tags"><span>Power Query: date and hour from timestamps</span><span>Funnel</span><span>DAX: AOV, conversion, BNPL share, repeat customers</span></div>
+ </div>
+</div>
+<div class="pb-proj">
+ <div class="pb-shot"><img src="img/pbi-hr-saudization.webp" alt="HR and Saudization Power BI dashboard: active headcount, Saudization rate, female share, exits, Saudization against target by department, Saudi and non-Saudi headcount, exit reasons and salary by job level" width="1094" height="615" loading="lazy"></div>
+ <div>
+  <h3>HR and Saudization <span class="pb-badge done">Done</span></h3>
+  <p>531 employee records (245 active) across 8 departments, with hire and exit dates and a Saudization target for each department. The question: which departments are below their Saudization target, and why do people leave?</p>
+  <ul class="pb-find"><li>49.4% of active staff are Saudi; 32.2% are women</li><li>HR, Customer Service, Marketing and Operations are below their Saudization targets</li><li>"Better offer" is the top exit reason by a wide margin</li><li>82 people left in the last 12 months</li></ul>
+  <div class="pb-tags"><span>Two-table model</span><span>DAX: active headcount, Saudization %, gap to target</span><span>Department targets</span></div>
+ </div>
+</div>
+<p class="pb-note">All three use simulated data built to behave like a real Saudi business. They are practice projects, not client work.</p>
+</div></section>
+
 <section><div class="wrap"><h2>What I do in Power BI</h2><div class="grid">
 <div class="card"><h3>Power Query cleaning</h3><p>Turning messy ERP and Excel exports into clean tables: header and footer rows, text amounts, duplicates, unpivoting budgets and appending yearly files.</p></div>
 <div class="card"><h3>Data modelling</h3><p>Star schemas with fact and dimension tables, the right relationships, and totals checked against the source before any chart is built.</p></div>
@@ -217,13 +254,6 @@ nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
 <div class="card"><img src="img/zones.webp" alt="Saudi development zones map" loading="lazy"><h3>Saudi Development Zones Map</h3><p>Interactive map of Saudi economic and development zones.</p><p><a href="https://globalsystems.pk/saudia/" target="_blank" rel="noopener">View demo ↗</a></p></div>
 </div></div></section>
 
-<section><div class="wrap"><h2>Next Power BI projects</h2>
-<p class="lead" style="max-width:760px">Planned builds, each on public or simulated Saudi data. They will be added here as they are finished.</p>
-<div class="grid">
-<div class="card"><h3>Saudi retail sales and Ramadan <span class="pb-badge">Planned</span></h3><p>Sales by branch, category and Hijri month, showing how Ramadan and Eid change demand.</p></div>
-<div class="card"><h3>Online store analytics <span class="pb-badge">Planned</span></h3><p>WooCommerce and Shopify orders: conversion, average order value, mada vs Tabby vs Tamara, and repeat customers.</p></div>
-<div class="card"><h3>HR and Saudization <span class="pb-badge">Planned</span></h3><p>Headcount, attrition and Saudization ratio by department, with targets.</p></div>
-</div></div></section>
 
 <section><div class="wrap"><div class="cta"><p class="eyebrow">Let's talk</p><h2>Looking for a Power BI or dashboard developer?</h2><p>I am in Riyadh, available to join immediately, and preparing for the PL-300 Power BI exam. WhatsApp: <b>+966 55 872 0153</b>, or email <b>waqarazeem54@gmail.com</b>.</p><div class="ctas"><a class="btn solid" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20Power%20BI%20work" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn" href="Waqar-Azeem-CV-WordPress-Developer.pdf">Download CV</a></div></div></div></section>
 <footer><div class="wrap foot2">
