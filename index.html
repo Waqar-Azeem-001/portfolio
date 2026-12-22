@@ -318,6 +318,10 @@ nav .links a:hover{color:#fff}
 .btn{border-radius:999px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);font-weight:400;padding:12px 26px;letter-spacing:.01em}
 .btn:hover{background:linear-gradient(95deg,#EC80B8,#B18CF6,#8C9DFF);border-color:transparent;color:#000;box-shadow:0 12px 34px -12px rgba(177,140,246,.7)}
 .btn.ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.btn.wa-cta{background:#25D366;border-color:#25D366;color:#06281a;font-weight:600}
+.btn.wa-cta:hover{background:#2fe276}
+.hero .cv-line{margin-top:14px;font-size:14px;color:rgba(255,255,255,.6)}
+.hero .cv-line a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .btn.sm{padding:8px 16px;font-size:14px}
 nav .links a.cta{background:#fff;color:#000;border-color:#fff}
 nav .links a.cta:hover{color:#000}
@@ -550,12 +554,13 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
   </div>
   <div class="hero-in">
     <h1 class="eyebrow"><i class="dot" aria-hidden="true"></i> WordPress Developer · Riyadh · Available now</h1>
-    <h2 class="headline">I build WordPress sites, online stores and custom <span class="rot" id="rot"><span class="grad on">dashboards</span><span class="grad" aria-hidden="true">websites</span><span class="grad" aria-hidden="true">web tools</span><span class="grad" aria-hidden="true">portals</span></span> people use.</h2>
-    <p class="lead">WordPress developer with 8+ years and 240+ websites and stores delivered. At Insights KSA in Riyadh I build custom dashboards, calculators and client portals. Data analysis is my growing second skill: I'm IBM certified and build real data projects.</p>
+    <h2 class="headline">I build WordPress websites, online stores and <span class="grad">custom dashboards</span> for businesses in Saudi Arabia.</h2>
+    <p class="lead">8+ years and 240+ websites and stores delivered: bilingual Arabic/English sites that load fast, look right on mobile and are easy for your team to update. At Insights KSA in Riyadh I also build custom dashboards, calculators and client portals.</p>
     <div class="actions">
-      <a class="btn" href="#web">See my work</a>
-      <a class="btn ghost" href="Waqar-Azeem-CV-WordPress-Developer.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+      <a class="btn wa-cta" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20website%20and%20need%20a%20quote%20for%20a%20website%20or%20online%20store." target="_blank" rel="noopener">Get a free quote on WhatsApp</a>
+      <a class="btn ghost" href="#web">See my work</a>
     </div>
+    <p class="cv-line">Hiring? <a href="Waqar-Azeem-CV-WordPress-Developer.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a> · usually replies the same day</p>
   </div>
   <aside class="facts" aria-label="Quick facts">
     <div><span>Current role</span><strong>Senior Web Developer, Insights KSA (Riyadh)</strong></div>
@@ -568,7 +573,7 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
 
 <div class="wrap stats">
   <div class="stat reveal"><i class="si" aria-hidden="true">🌐</i><b data-count="240" data-suffix="+">240+</b><span>websites and online stores delivered</span></div>
-  <div class="stat reveal d1"><i class="si" aria-hidden="true">💼</i><b data-count="7" data-suffix="+">8+</b><span>years of web development</span></div>
+  <div class="stat reveal d1"><i class="si" aria-hidden="true">💼</i><b data-count="8" data-suffix="+">8+</b><span>years of web development</span></div>
   <div class="stat reveal d2"><i class="si" aria-hidden="true">📊</i><b data-count="50" data-suffix="+">50+</b><span>custom dashboards and web tools</span></div>
   <div class="stat reveal d3"><i class="si" aria-hidden="true">⚡</i><b data-count="60" data-suffix="%">60%</b><span>less manual calculation time</span></div>
 </div>
@@ -1035,7 +1040,7 @@ Gross Margin % =
   const onScroll=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;nav.classList.toggle('scrolled',scrollY>10);bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')'};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   // rotating word in headline (all words share one fixed-size cell, so the hero never reflows)
-  if(!reduce){const ws=[...document.querySelectorAll('#rot>span')];let i=0;
+  if(!reduce&&document.getElementById('rot')){const ws=[...document.querySelectorAll('#rot>span')];let i=0;
     setInterval(()=>{const a=ws[i];i=(i+1)%ws.length;const b=ws[i];
       a.classList.remove('on');a.classList.add('out');a.setAttribute('aria-hidden','true');
       b.classList.remove('out');b.classList.add('on');b.removeAttribute('aria-hidden');
