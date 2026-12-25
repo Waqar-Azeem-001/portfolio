@@ -119,7 +119,7 @@ BLOG_CSS = """
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
 .blog-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .2s}
 .blog-card:hover{transform:translateY(-3px)}
-.blog-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--accent-soft)}
+.blog-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--accent-soft)}
 .blog-card .bc{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .blog-card h2,.blog-card h3{font-size:1.15rem;line-height:1.35;margin:0}
 .blog-card p{margin:0;color:var(--muted);font-size:.96rem}
