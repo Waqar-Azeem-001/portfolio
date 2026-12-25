@@ -47,6 +47,26 @@ input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var
 .lang input{display:none}.lang label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .publish{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:14px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:4}
 #msg{flex:1;font-size:.92rem}#msg.err{color:var(--bad)}#msg.ok{color:var(--good)}
+.dash{max-width:1320px;margin:0 auto;padding:24px 20px 60px}
+.dash-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.dash-top h1{font-size:1.6rem;margin:0;flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border-radius:999px;padding:6px 14px;font-size:.9rem}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip b{font-weight:600;opacity:.7;margin-left:4px}
+.filters select,.filters input{width:auto;padding:7px 10px}.filters input{min-width:220px}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ptable th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);background:#fbfaf7}
+.ptable td{padding:12px 14px;border-bottom:1px solid #f0efea;vertical-align:middle;font-size:.93rem}
+.ptable tr:last-child td{border-bottom:0}
+.ptable .t{display:flex;gap:12px;align-items:center}.ptable .t img{width:84px;height:47px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex:none;background:#eee}
+.ptable .t b{display:block;font-weight:600;line-height:1.35}.ptable .t small{color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.b-live{background:#dcfce7;color:#166534}.b-draft{background:#f1f5f9;color:#475569}.b-sched{background:#fef3c7;color:#92400e}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.acts button,.acts a{padding:5px 10px;font-size:.84rem;border-radius:8px}
+.acts a{border:1px solid var(--line);color:var(--ink);text-decoration:none;background:#fff}
+.acts .danger{color:var(--bad)}
+.sched{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:6px}.sched input{width:auto;padding:5px 8px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+@media(max-width:860px){.ptable thead{display:none}.ptable tr{display:block;border-bottom:1px solid var(--line)}.ptable td{display:block;border:0;padding:8px 14px}.acts{justify-content:flex-start}}
 #postlist{max-height:300px;overflow:auto}#postlist a{display:block;padding:7px 4px;border-bottom:1px solid #f0efea;color:var(--ink);text-decoration:none;font-size:.9rem}
 #postlist a:hover{color:var(--accent)}#postlist small{color:var(--muted)}
 .login{max-width:560px;margin:60px auto}.login ol{padding-left:20px;color:var(--muted);font-size:.9rem}
@@ -56,7 +76,7 @@ input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var
 </head><body>
 <header><b>✍️ Blog editor</b><span>waqarazeem.dev</span><span class="sp"></span>
 <a href="/blog/" target="_blank">English blog ↗</a><a href="/ar/blog/" target="_blank">Arabic blog ↗</a>
-<button id="newbtn">+ New post</button><button id="setpw" style="display:none">🔑 Password</button><button id="logout">Log out</button></header>
+<button id="postsbtn">📋 All posts</button><button id="newbtn">+ New post</button><button id="setpw" style="display:none">🔑 Password</button><button id="logout">Log out</button></header>
 <div id="pwset" class="card" style="display:none;max-width:560px;margin:20px auto">
 <h2>Set a password for this editor</h2>
 <p class="hint">After this, you can sign in on any phone or laptop with this password, no token needed. Your GitHub token is locked with the password and saved in the website. Use a long password you don't use anywhere else (at least 12 characters), because anyone can try to guess it.</p>
@@ -85,6 +105,20 @@ input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var
 </div>
 
 <div id="app" style="display:none">
+<div id="dash" class="dash">
+ <div class="dash-top"><h1>Blog posts</h1><button id="refresh">↻ Refresh</button><button class="solid" id="newbtn2">+ New post</button></div>
+ <div class="filters" id="filters">
+  <button class="chip on" data-f="all">All<b id="n_all">0</b></button>
+  <button class="chip" data-f="live">Live<b id="n_live">0</b></button>
+  <button class="chip" data-f="draft">Drafts<b id="n_draft">0</b></button>
+  <button class="chip" data-f="scheduled">Scheduled<b id="n_scheduled">0</b></button>
+  <select id="flang"><option value="">All languages</option><option value="en">English</option><option value="ar">Arabic</option></select>
+  <input type="text" id="fsearch" placeholder="Search titles…">
+ </div>
+ <table class="ptable"><thead><tr><th>Post</th><th>Language</th><th>Status</th><th>Date</th><th style="text-align:right">Actions</th></tr></thead><tbody id="prows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table>
+ <p class="hint" style="margin-top:12px">Changes go live on the website in about 2 minutes. Scheduled posts are published automatically within the hour of their time (Riyadh time).</p>
+</div>
+<div id="editor" style="display:none">
 <div class="wrap">
 <main>
  <div class="card">
@@ -144,16 +178,17 @@ input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var
  <div class="card"><h2>SEO check <span class="score" id="score">0</span></h2><ul class="checks" id="checks"></ul></div>
  <div class="card"><h2>Settings</h2>
   <div class="row2"><div><label>Publish date</label><input type="date" id="date"></div>
-  <div><label>Status</label><select id="status"><option value="published">Published</option><option value="draft">Draft (hidden)</option></select></div></div>
+  <div><label>Status</label><select id="status"><option value="published">Published (live)</option><option value="draft">Draft (hidden)</option><option value="scheduled">Scheduled</option></select></div></div>
+  <div id="schedrow" style="display:none"><label>Publish on <small>(Riyadh time)</small></label><input type="datetime-local" id="pubat"></div>
   <label>Same post in the other language <small>(slug)</small></label><input type="text" id="tr" dir="ltr" placeholder="optional, links EN ↔ AR">
  </div>
- <div class="card"><h2>Your posts</h2><div id="postlist">Loading…</div></div>
 </aside>
 </div>
 <div class="publish"><span id="msg"></span>
  <button id="delbtn" style="display:none;color:var(--bad)">Delete post</button>
  <button id="savedraft">Save as draft</button>
  <button class="solid" id="pubbtn">Publish post</button></div>
+</div>
 </div>
 
 <script>
@@ -235,18 +270,79 @@ async function tryLogin(){
 $('loginbtn').onclick=async()=>{TOKEN=$('tok').value.trim();if(await tryLogin())localStorage.setItem('wa_blog_token',TOKEN);};
 $('logout').onclick=()=>{localStorage.removeItem('wa_blog_token');sessionStorage.removeItem('wa_blog_token');location.reload();};
 
-// ---------- posts list / load
+// ---------- dashboard
+let POSTS=[],FILTER='all';
+const riyadhNow=()=>{const d=new Date(Date.now()+3*3600e3);return d.toISOString().slice(0,16);};
+function stateOf(m){const st=(m.status||'published');if(st==='draft')return 'draft';if(st==='scheduled')return (m.publish_at&&m.publish_at>riyadhNow())?'scheduled':'live';return 'live';}
+const fmtDT=v=>{if(!v)return '';const [d,t]=v.split('T');const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(t?' · '+t.slice(0,5):'');};
 async function loadList(){
-  const box=$('postlist');box.innerHTML='';
-  for(const lang of ['en','ar']){
-    const items=await gh('/contents/_blog/'+lang+'?ref='+BRANCH)||[];
-    items.filter(i=>i.name.endsWith('.md')).forEach(i=>{
-      const a=document.createElement('a');a.href='#';a.innerHTML=(lang==='ar'?'🇸🇦 ':'🇬🇧 ')+i.name.replace(/\.md$/,'')+' <small>edit</small>';
-      a.onclick=e=>{e.preventDefault();loadPost(lang,i.path);};box.appendChild(a);
-    });
-  }
-  if(!box.children.length) box.textContent='No posts yet.';
+  $('prows').innerHTML='<tr><td colspan="5" class="empty">Loading…</td></tr>';
+  const files=[];
+  for(const L of ['en','ar']){const items=await gh('/contents/_blog/'+L+'?ref='+BRANCH)||[];items.filter(i=>i.name.endsWith('.md')).forEach(i=>files.push({lang:L,path:i.path}));}
+  POSTS=await Promise.all(files.map(async f=>{const c=await gh('/contents/'+encodeURI(f.path)+'?ref='+BRANCH);const raw=unb64(c.content);const {meta}=parseFront(raw);
+    return {...f,raw,meta,slug:meta.slug||f.path.split('/').pop().replace(/\.md$/,''),state:stateOf(meta)};}));
+  POSTS.sort((a,b)=>((b.meta.publish_at||b.meta.date||'')+'').localeCompare((a.meta.publish_at||a.meta.date||'')+''));
+  renderDash();
 }
+function renderDash(){
+  const cnt={all:POSTS.length,live:0,draft:0,scheduled:0};POSTS.forEach(p=>cnt[p.state]++);
+  Object.keys(cnt).forEach(k=>$('n_'+k).textContent=cnt[k]);
+  const q=$('fsearch').value.trim().toLowerCase(),fl=$('flang').value;
+  const rows=POSTS.filter(p=>(FILTER==='all'||p.state===FILTER)&&(!fl||p.lang===fl)&&(!q||(p.meta.title||'').toLowerCase().includes(q)));
+  if(!rows.length){$('prows').innerHTML='<tr><td colspan="5" class="empty">'+(POSTS.length?'No posts match this filter.':'No posts yet. Click “+ New post” to write your first one.')+'</td></tr>';return;}
+  $('prows').innerHTML='';
+  rows.forEach(p=>{
+    const m=p.meta,url=SITE+(p.lang==='ar'?'/ar/blog/':'/blog/')+p.slug+'.html';
+    const badge={live:'<span class="badge b-live">● Live</span>',draft:'<span class="badge b-draft">Draft</span>',scheduled:'<span class="badge b-sched">⏰ Scheduled</span>'}[p.state];
+    const when=p.state==='scheduled'?fmtDT(m.publish_at):fmtDT(m.date);
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><div class="t">'+(m.image?'<img alt="" src="'+m.image+'">':'<img alt="" style="visibility:hidden">')+'<div><b></b><small>/'+(p.lang==='ar'?'ar/':'')+'blog/'+p.slug+'.html</small></div></div></td>'+
+      '<td>'+(p.lang==='ar'?'🇸🇦 Arabic':'🇬🇧 English')+'</td><td>'+badge+'</td><td>'+when+'</td>'+
+      '<td><div class="acts"></div><div class="sched" style="display:none"><input type="datetime-local"><button class="solid" data-a="dosched">Save</button><button data-a="nosched">✕</button></div></td>';
+    tr.querySelector('.t b').textContent=m.title||p.slug;
+    if(p.lang==='ar')tr.querySelector('.t b').dir='rtl';
+    const acts=tr.querySelector('.acts');
+    const add=(label,a,cls='')=>{const b=document.createElement('button');b.textContent=label;b.dataset.a=a;if(cls)b.className=cls;acts.appendChild(b);};
+    add('✏️ Edit','edit');
+    if(p.state==='live'){const v=document.createElement('a');v.href=url;v.target='_blank';v.textContent='View ↗';acts.appendChild(v);add('Unpublish','draft');}
+    else add('🚀 Publish now','publish');
+    add(p.state==='scheduled'?'⏰ Change time':'⏰ Schedule','sched');
+    add('🗑 Delete','del','danger');
+    tr.addEventListener('click',e=>rowAction(e,p,tr));
+    $('prows').appendChild(tr);
+  });
+}
+function setFront(raw,changes){
+  const m=raw.match(/^---\s*\n([\s\S]*?)\n---/);if(!m)return raw;let fm=m[1];
+  for(const [k,v] of Object.entries(changes)){const line=k+': '+JSON.stringify(v);const re=new RegExp('^'+k+':.*$','m');
+    fm=re.test(fm)?fm.replace(re,line):fm+'\n'+line;}
+  return raw.replace(m[1],fm);
+}
+async function rowAction(e,p,tr){
+  const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  const today=riyadhNow().slice(0,10),sbox=tr.querySelector('.sched');
+  try{
+    if(a==='edit'){await loadPost(p.lang,p.path);showEditor();return;}
+    if(a==='sched'){sbox.style.display='flex';const inp=sbox.querySelector('input');inp.min=riyadhNow();
+      inp.value=p.meta.publish_at&&p.meta.publish_at>riyadhNow()?p.meta.publish_at:(today+'T09:00');return;}
+    if(a==='nosched'){sbox.style.display='none';return;}
+    let raw,msgTxt;
+    if(a==='publish'){raw=setFront(p.raw,{status:'published',date:today,publish_at:''});msgTxt='Publish: ';}
+    if(a==='draft'){if(!window.confirm('Unpublish "'+p.meta.title+'"? It will be removed from the website and kept as a draft.'))return;raw=setFront(p.raw,{status:'draft'});msgTxt='Unpublish: ';}
+    if(a==='dosched'){const v=sbox.querySelector('input').value;if(!v)return;if(v<=riyadhNow()){window.alert('Pick a time in the future.');return;}
+      raw=setFront(p.raw,{status:'scheduled',publish_at:v,date:v.slice(0,10)});msgTxt='Schedule: ';}
+    if(a==='del'){if(!window.confirm('Delete "'+p.meta.title+'" permanently? The post and its cover image will be removed from the website.'))return;
+      const files=[{path:p.path,delete:true}];if(p.meta.image&&p.meta.image.startsWith('/img/blog/'+p.slug))files.push({path:p.meta.image.slice(1),delete:true});
+      tr.style.opacity=.4;await commit(files,'Blog: delete '+p.slug);await loadList();return;}
+    if(raw){tr.style.opacity=.4;await commit([{path:p.path,content:raw}],msgTxt+(p.meta.title||p.slug));await loadList();}
+  }catch(err){tr.style.opacity=1;window.alert('Could not save: '+err.message);}
+}
+document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');FILTER=c.dataset.f;renderDash();});
+$('flang').onchange=renderDash;$('fsearch').oninput=renderDash;$('refresh').onclick=loadList;
+function showDash(){$('dash').style.display='block';$('editor').style.display='none';window.scrollTo(0,0);}
+function showEditor(){$('dash').style.display='none';$('editor').style.display='block';window.scrollTo(0,0);setDir();}
+$('postsbtn').onclick=()=>{if($('editor').style.display==='none'||confirmLeave()){showDash();loadList();}};
+$('newbtn2').onclick=()=>{resetForm();showEditor();};
 function parseFront(raw){
   const m=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!m)return{meta:{},body:raw};
   const meta={};let key=null;
@@ -270,7 +366,7 @@ async function loadPost(lang,path){
   $('title').value=meta.title||'';$('slug').value=state.editing.slug;state.slugTouched=true;
   $('kw').value=meta.focus_keyword||'';$('mt').value=meta.meta_title||'';$('md').value=meta.meta_description||'';
   $('ex').value=meta.excerpt||'';$('alt').value=meta.image_alt||'';$('date').value=(meta.date||'').slice(0,10);
-  $('status').value=meta.status||'published';$('tr').value=meta.translation||'';$('body').value=body.trim();
+  $('status').value=meta.status||'published';$('pubat').value=meta.publish_at||'';syncStatus();$('tr').value=meta.translation||'';$('body').value=body.trim();
   (meta.faq||[]).forEach(x=>addFaq(x.q,x.a));
   state.coverPath=meta.image||'';
   if(meta.image){$('drop').classList.add('has');$('droptxt').innerHTML='<img src="'+meta.image+'?'+Date.now()+'">';}
@@ -279,13 +375,13 @@ async function loadPost(lang,path){
 }
 function resetForm(){
   ['title','slug','kw','mt','md','ex','alt','tr','body'].forEach(i=>$(i).value='');
-  $('faqs').innerHTML='';$('date').value=new Date().toISOString().slice(0,10);$('status').value='published';
+  $('faqs').innerHTML='';$('date').value=new Date().toISOString().slice(0,10);$('status').value='published';$('pubat').value='';syncStatus();
   state={cover:null,coverPath:'',inline:[],editing:null,slugTouched:false};
   $('drop').classList.remove('has');$('droptxt').innerHTML='Click or drop an image<br><small>Resized to 1200×675 WebP automatically</small>';
   $('delbtn').style.display='none';msg('');update();
 }
-$('newbtn').onclick=()=>{if(confirmLeave())resetForm();};
-function confirmLeave(){return !$('body').value.trim()||window.confirm('Start a new post? Unsaved changes in this one will be lost.');}
+$('newbtn').onclick=()=>{if($('editor').style.display==='none'||confirmLeave()){resetForm();showEditor();}};
+function confirmLeave(){return !$('body').value.trim()||$('msg').className==='ok'||window.confirm('Start a new post? Unsaved changes in this one will be lost.');}
 
 // ---------- form helpers
 const lang=()=>document.querySelector('input[name=lang]:checked').value;
@@ -317,6 +413,10 @@ $('tools').addEventListener('click',e=>{
 $('t_write').onclick=()=>{$('t_write').classList.add('on');$('t_prev').classList.remove('on');$('body').style.display='';$('preview').style.display='none';};
 $('t_prev').onclick=()=>{$('t_prev').classList.add('on');$('t_write').classList.remove('on');$('body').style.display='none';$('preview').style.display='block';
   let html=marked.parse($('body').value);state.inline.forEach(im=>{html=html.split(im.path).join(im.url);});$('preview').innerHTML=html;};
+
+function syncStatus(){const sc=$('status').value==='scheduled';$('schedrow').style.display=sc?'block':'none';
+  $('pubbtn').textContent=sc?'⏰ Schedule post':(state.editing?'Update post':'Publish post');}
+$('status').addEventListener('change',()=>{if($('status').value==='scheduled'&&!$('pubat').value)$('pubat').value=riyadhNow().slice(0,10)+'T09:00';syncStatus();});
 
 // ---------- images
 function toWebp(file,maxW,maxH,crop){
@@ -394,6 +494,9 @@ async function publish(status){
   const L=lang(),slug=slugify($('slug').value),title=$('title').value.trim();
   if(!title||!slug){msg('Title and URL slug are required.','err');return;}
   if(!$('body').value.trim()){msg('Write some content first.','err');return;}
+  const pubat=status==='scheduled'?$('pubat').value:'';
+  if(status==='scheduled'&&(!pubat||pubat<=riyadhNow())){msg('Pick a future date and time to schedule.','err');return;}
+  if(status==='scheduled')$('date').value=pubat.slice(0,10);
   const path='_blog/'+L+'/'+slug+'.md';
   const files=[];
   let image=state.coverPath;
@@ -403,7 +506,7 @@ async function publish(status){
   const faq=[...document.querySelectorAll('.faq-row')].map(r=>({q:r.querySelector('.fq').value.trim(),a:r.querySelector('.fa').value.trim()})).filter(f=>f.q&&f.a);
   const today=new Date().toISOString().slice(0,10);
   const front=['---','title: '+J(title),'slug: '+J(slug),'date: '+J($('date').value||today),'updated: '+J(state.editing?today:($('date').value||today)),
-    'status: '+J(status),'focus_keyword: '+J($('kw').value.trim()),'meta_title: '+J($('mt').value.trim()||title),
+    'status: '+J(status),'publish_at: '+J(pubat),'focus_keyword: '+J($('kw').value.trim()),'meta_title: '+J($('mt').value.trim()||title),
     'meta_description: '+J($('md').value.trim()),'excerpt: '+J($('ex').value.trim()||$('md').value.trim()),
     'image: '+J(image),'image_alt: '+J($('alt').value.trim()||title),'translation: '+J(slugify($('tr').value)),'faq: '+JSON.stringify(faq),'---',''].join('\n');
   files.push({path,content:front+body.trim()+'\n'});
@@ -416,20 +519,22 @@ async function publish(status){
     await commit(files,(status==='draft'?'Blog draft: ':'Blog post: ')+title);
     state.editing={lang:L,path,slug,image};state.coverPath=image;state.cover=null;$('delbtn').style.display='inline-block';
     const url=SITE+(L==='ar'?'/ar/blog/':'/blog/')+slug+'.html';
+    $('status').value=status;syncStatus();
     if(status==='draft')msg('Draft saved. It is not shown on the website.','ok');
+    else if(status==='scheduled')msg('Scheduled ✓ It goes live automatically on '+fmtDT(pubat)+' (Riyadh time).','ok');
     else{$('msg').className='ok';$('msg').innerHTML='Saved ✓ The page goes live in about 2 minutes: <a href="'+url+'" target="_blank">'+url+'</a> · <a href="https://github.com/'+OWNER+'/'+REPO+'/actions" target="_blank">build status</a>';}
     loadList();
   }catch(e){msg('Could not save: '+e.message,'err');}
   ['pubbtn','savedraft','delbtn'].forEach(i=>$(i).disabled=false);
 }
-$('pubbtn').onclick=()=>publish('published');
+$('pubbtn').onclick=()=>publish($('status').value==='scheduled'?'scheduled':'published');
 $('savedraft').onclick=()=>publish('draft');
 $('delbtn').onclick=async()=>{
   if(!state.editing)return;
   if(!window.confirm('Delete "'+$('title').value+'" from the website? This removes the post and its cover image.'))return;
   const files=[{path:state.editing.path,delete:true}];
   if(state.editing.image&&state.editing.image.startsWith('/img/blog/'))files.push({path:state.editing.image.slice(1),delete:true});
-  try{msg('Deleting…');await commit(files,'Blog: delete '+state.editing.slug);resetForm();loadList();msg('Post deleted. The page is removed in about 2 minutes.','ok');}
+  try{msg('Deleting…');await commit(files,'Blog: delete '+state.editing.slug);resetForm();showDash();loadList();}
   catch(e){msg('Could not delete: '+e.message,'err');}
 };
 window.addEventListener('beforeunload',e=>{if($('body').value.trim()&&$('msg').className!=='ok'){e.preventDefault();e.returnValue='';}});

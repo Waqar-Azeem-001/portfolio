@@ -268,8 +268,16 @@ def load_posts(lang):
             continue
         meta = yaml.safe_load(m.group(1)) or {}
         body = m.group(2)
-        if str(meta.get("status", "published")).lower() == "draft":
+        status = str(meta.get("status", "published")).lower()
+        if status == "draft":
             continue
+        if status == "scheduled":
+            when = str(meta.get("publish_at") or "")
+            now_riyadh = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M")
+            if not when or when > now_riyadh:
+                print("scheduled, not yet:", name, when)
+                continue
+            meta["date"] = when[:10]
         slug = slugify(meta.get("slug") or name[:-3])
         date = to_date(meta.get("date") or dt.date.today())
         updated = to_date(meta.get("updated") or date)

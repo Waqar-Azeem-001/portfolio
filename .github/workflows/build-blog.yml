@@ -8,6 +8,8 @@ on:
       - "tools/build_blog.py"
       - "img/blog/**"
   workflow_dispatch:
+  schedule:
+    - cron: "7 * * * *"   # every hour, publishes scheduled posts
 
 permissions:
   contents: write
