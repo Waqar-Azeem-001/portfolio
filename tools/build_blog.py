@@ -227,6 +227,10 @@ def set_lang_switch(nav, href):
     return re.sub(r'(<a class="lang-switch" href=")[^"]*(")', r"\g<1>" + href + r"\2", nav)
 
 
+def set_footer_lang(footer, href):
+    return re.sub(r'(<span class="lk"><a href=")[^"]*(" lang=)', r"\g<1>" + href + r"\2", footer)
+
+
 def fmt_date(d, lang):
     m = LANG[lang]["months"][d.month - 1]
     return f"{d.day} {m} {d.year}" if lang == "ar" else f"{m} {d.day}, {d.year}"
@@ -458,7 +462,7 @@ window.addEventListener('scroll',on,{passive:true});on();})();</script>"""
 {cta}
 {related}
 </main>
-{parts['footer']}
+{set_footer_lang(parts['footer'], switch)}
 {parts['tail']}
 {toc_js}
 </body></html>
@@ -489,7 +493,7 @@ def build_index(posts, lang, parts):
 <p class="lead">{cfg['blog_lead']}</p>
 </div></header>
 <main><section><div class="wrap">{grid}</div></section></main>
-{parts['footer']}
+{set_footer_lang(parts['footer'], f"/{LANG[other]['out']}/")}
 {parts['tail']}
 </body></html>
 """
