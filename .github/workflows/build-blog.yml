@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "Waqar Azeem"
           git config user.email "waqarazeem54@gmail.com"
-          git add -A blog ar/blog sitemap.xml
+          git add -A blog ar/blog sitemap.xml index.html ar/index.html
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git commit -m "Build blog pages"
           git pull --rebase origin main

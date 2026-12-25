@@ -58,6 +58,9 @@ LANG = {
         "readmore": "Read article →",
         "empty": "New articles are coming soon.",
         "other": "اقرأ بالعربية",
+        "toc": "On this page",
+        "side_h": "Need a website like this?",
+        "side_p": "Get a fixed quote for your website or online store. Reply the same day.",
         "locale": "en_US",
         "months": ["January", "February", "March", "April", "May", "June", "July",
                    "August", "September", "October", "November", "December"],
@@ -87,6 +90,9 @@ LANG = {
         "readmore": "اقرأ المقال ←",
         "empty": "مقالات جديدة قريباً.",
         "other": "Read in English",
+        "toc": "في هذا المقال",
+        "side_h": "تحتاج موقعاً لشركتك؟",
+        "side_p": "احصل على عرض سعر واضح لموقعك أو متجرك، والرد في نفس اليوم.",
         "locale": "ar_SA",
         "months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
                    "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
@@ -112,10 +118,35 @@ BLOG_CSS = """
 .post-body th,.post-body td{border:1px solid var(--line);padding:10px 12px;text-align:start}
 .post-body th{background:var(--panel)}
 .post-body code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
-.post-toc{max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 28px}
-.post-toc b{display:block;margin-bottom:6px}
-.post-toc ol{margin:0;padding-inline-start:1.2em}
-.post-toc a{color:inherit}
+.post-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;align-items:start}
+.post-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;overflow:hidden}
+.toc-h{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.toc-h span{letter-spacing:0;text-transform:none;font-weight:500}
+.toc-bar{height:3px;border-radius:3px;background:var(--line);margin-bottom:12px;overflow:hidden}
+.toc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0a6ca,#9ab4ff);transition:width .15s}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:10px;padding:7px 10px;margin:0 -10px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:.93rem;line-height:1.4;border-inline-start:2px solid transparent;transition:background .15s,color .15s}
+.toc a::before{content:counter(t,decimal-leading-zero);font-size:.75rem;opacity:.6;padding-top:2px;font-variant-numeric:tabular-nums}
+.toc a:hover{color:inherit;background:rgba(255,255,255,.04)}
+.toc a.on{color:#fff;background:rgba(154,180,255,.09);border-inline-start-color:#9ab4ff}
+.side-cta{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(160deg,rgba(240,166,202,.10),rgba(154,180,255,.06))}
+.side-cta b{display:block;font-size:1.02rem;margin-bottom:6px}
+.side-cta p{margin:0 0 12px;color:var(--muted);font-size:.9rem;line-height:1.55}
+.side-cta .btn{width:100%;justify-content:center;text-align:center}
+.toc-m{display:none}
+@media (max-width:1000px){
+ .post-layout{grid-template-columns:1fr;gap:0}
+ .post-side{display:none}
+ .toc-m{display:block;margin:0 0 28px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+ .toc-m summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+ .toc-m summary::after{content:"+";font-size:1.2rem;line-height:1}
+ .toc-m[open] summary::after{content:"−"}
+ .toc-m ol{margin:0;padding:0 18px 14px 18px;padding-inline-start:36px}
+ .toc-m a{color:inherit;display:block;padding:5px 0}
+}
+.post-body h2{scroll-margin-top:96px}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
 .blog-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .2s}
 .blog-card:hover{transform:translateY(-3px)}
@@ -369,10 +400,20 @@ def build_post(p, lang, parts, siblings, other_lang_slugs):
         meta_line += f'<span>{cfg["updated"]}: {fmt_date(p["updated"], lang)}</span>'
     cover = (f'<figure class="post-cover"><img src="{esc(p["image"])}" alt="{esc(p["image_alt"])}" '
              f'width="1200" height="675" fetchpriority="high"></figure>') if p["image"] else ""
-    toc = ""
-    if len(p["toc"]) >= 3:
-        items = "".join(f'<li><a href="#{esc(i)}">{esc(n)}</a></li>' for i, n in p["toc"])
-        toc = f'<nav class="post-toc" aria-label="Contents"><b>{"المحتويات" if lang == "ar" else "Contents"}</b><ol>{items}</ol></nav>'
+    toc_items = "".join(f'<li><a href="#{esc(i)}">{esc(n)}</a></li>' for i, n in p["toc"])
+    from urllib.parse import quote as _q
+    wa_side = f"https://wa.me/{WA}?text=" + _q(cfg["cta_msg"].format(t=p["title"]))
+    side = (f'<aside class="post-side">'
+            + (f'<div class="toc" id="toc"><div class="toc-h">{cfg["toc"]}<span id="tocpct">0%</span></div>'
+               f'<div class="toc-bar"><i id="tocbar"></i></div><ol>{toc_items}</ol></div>' if p["toc"] else "")
+            + f'<div class="side-cta"><b>{cfg["side_h"]}</b><p>{cfg["side_p"]}</p>'
+              f'<a class="btn solid sm" href="{wa_side}" target="_blank" rel="noopener">{cfg["cta_btn"]}</a></div></aside>')
+    toc_m = (f'<details class="toc-m"><summary>{cfg["toc"]}</summary><ol>{toc_items}</ol></details>' if len(p["toc"]) >= 2 else "")
+    toc_js = """<script>(function(){var t=document.getElementById('toc');if(!t)return;var links=[].slice.call(t.querySelectorAll('a')),bar=document.getElementById('tocbar'),pct=document.getElementById('tocpct'),art=document.querySelector('.post-body');
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))});
+function on(){var y=window.scrollY+130,cur=0;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+var r=art.getBoundingClientRect(),total=art.offsetHeight-window.innerHeight*.6,done=Math.min(1,Math.max(0,-r.top/total));bar.style.width=(done*100)+'%';pct.textContent=Math.round(done*100)+'%';}
+window.addEventListener('scroll',on,{passive:true});on();})();</script>"""
     faq = ""
     if p["faq"]:
         faq = (f'<section><div class="wrap"><h2>{cfg["faq"]}</h2><div class="faq">' +
@@ -399,8 +440,10 @@ def build_post(p, lang, parts, siblings, other_lang_slugs):
 <p class="post-meta">{meta_line}</p>
 {cover}
 </div></header>
-<main><section><div class="wrap"><article class="post-body">
-{toc}
+<main><section><div class="wrap post-layout">
+{side}
+<article class="post-body">
+{toc_m}
 {p['html']}
 </article></div></section>
 {faq}
@@ -409,6 +452,7 @@ def build_post(p, lang, parts, siblings, other_lang_slugs):
 </main>
 {parts['footer']}
 {parts['tail']}
+{toc_js}
 </body></html>
 """
     return head(lang, parts, p["meta_title"], p["meta_description"], url, p["image"], alternates, "article", extra) + body
@@ -443,6 +487,33 @@ def build_index(posts, lang, parts):
 """
     return head(lang, parts, cfg["blog_title"], cfg["blog_desc"], url, "", alternates, "website",
                 ld({"@context": "https://schema.org", "@graph": graph})) + body
+
+
+HOME = {
+    "en": {"file": "index.html", "eyebrow": "Blog", "h": "Latest articles",
+           "lead": "Practical guides on websites, online stores and SEO for businesses in Saudi Arabia.",
+           "before": '<section id="faq">'},
+    "ar": {"file": "ar/index.html", "eyebrow": "المدونة", "h": "أحدث المقالات",
+           "lead": "مقالات عملية عن المواقع والمتاجر الإلكترونية والسيو للشركات في السعودية.",
+           "before": '<section id="faq">'},
+}
+
+
+def update_home(posts, lang):
+    h = HOME[lang]
+    cfg = LANG[lang]
+    page = read(h["file"])
+    page = re.sub(r"\n?<!--BLOG:START-->.*?<!--BLOG:END-->\n?", "\n", page, flags=re.S)
+    if posts:
+        css = BLOG_CSS.strip()
+        block = (f'<!--BLOG:START-->{css}\n<section id="blog"><div class="wrap">'
+                 f'<p class="eyebrow">{h["eyebrow"]}</p><h2>{h["h"]}</h2>'
+                 f'<p class="svc-lead">{h["lead"]}</p><div class="blog-grid" style="margin-top:26px">'
+                 + "".join(card(p, lang, "h3") for p in posts[:3]) +
+                 f'</div><p style="margin-top:22px"><a class="btn" href="/{cfg["out"]}/">{cfg["all"]}</a></p>'
+                 f'</div></section>\n<!--BLOG:END-->\n')
+        page = page.replace(h["before"], block + h["before"], 1)
+    write(h["file"], page)
 
 
 def update_sitemap(all_posts):
@@ -482,6 +553,8 @@ def main():
             if name.endswith(".html") and name not in keep:
                 os.remove(os.path.join(folder, name))
                 print("removed", f"{out}/{name}")
+    for lang in LANG:
+        update_home(posts[lang], lang)
     write("blog/posts.json", json.dumps(listing, ensure_ascii=False, indent=1) + "\n")
     update_sitemap(posts["en"] + posts["ar"])
 
