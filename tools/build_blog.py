@@ -459,10 +459,9 @@ window.addEventListener('scroll',on,{passive:true});on();})();</script>"""
 {p['html']}
 </article></div></section>
 {faq}
-{cta}
 {related}
 </main>
-{set_footer_lang(parts['footer'], switch)}
+{re.sub(r'(<a class="wa" href=")[^"]*', lambda m: m.group(1) + wa, set_footer_lang(parts['footer'], switch), count=1)}
 {parts['tail']}
 {toc_js}
 </body></html>

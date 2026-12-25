@@ -246,7 +246,7 @@ html[dir=rtl] .fa-grid b{letter-spacing:0;font-size:14.5px}
   </div>
   <div class="fa-word" aria-hidden="true">Waqar Azeem</div>
   <div class="fa-bar"><small>© <span id="yr">2026</span> Waqar Azeem. All rights reserved.</small><span class="lk"><a href="ar/services.html" lang="ar">عربي</a><a href="services.html">Services</a><a href="/blog/">Blog</a><a href="#" class="ftop">Back to top ↑</a></span></div>
-</div></footer>
+</div><script>(function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();</script></footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'',ev=null;if(/\.pdf$/i.test(h))ev='cv_download';else if(/wa\.me/.test(h))ev='whatsapp_click';else if(/linkedin\.com/.test(h))ev='linkedin_click';else if(/^mailto:/.test(h))ev='email_click';else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)ev='project_click';if(ev)gtag('event',ev,{link_url:h,page_type:'service'});},true);</script>
 <script>(function(){var nav=document.getElementById('nav'),b=document.getElementById('burger'),bar=document.getElementById('navprog');if(!nav)return;b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);});nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});function s(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}addEventListener('scroll',s,{passive:true});s();})();</script>
