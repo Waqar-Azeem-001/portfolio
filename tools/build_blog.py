@@ -201,7 +201,7 @@ def absolutize(fragment, base_dir):
 def shell_parts(lang):
     cfg = LANG[lang]
     page = read(cfg["shell"])
-    styles = "\n".join(re.findall(r"<style>.*?</style>", page, flags=re.S))
+    styles = "\n".join(re.findall(r"<style[^>]*>.*?</style>", page, flags=re.S))
     icon = re.search(r'<link rel="icon"[^>]*>', page)
     fonts = re.findall(r'<link rel="(?:preconnect|stylesheet)"[^>]*>', page)
     nav = re.search(r'<nav id="nav">.*?</nav>(?=\s*<header)', page, flags=re.S).group(0)
@@ -209,7 +209,7 @@ def shell_parts(lang):
     tail = page[page.index("</footer>") + len("</footer>"):]
     tail = tail.replace("</body>", "").replace("</html>", "").strip()
     nav = absolutize(nav, cfg["shell_dir"])
-    if 'class="nav-blog"' not in nav:
+    if 'class="nav-blog"' not in nav and f'href="/{cfg["out"]}/"' not in nav:
         nav = nav.replace('<a class="lang-switch"', f'<a class="nav-blog" href="/{cfg["out"]}/">{cfg["blog"]}</a>\n    <a class="lang-switch"', 1)
     footer = absolutize(footer, cfg["shell_dir"])
     tail = tail.replace("page_type:'service'", "page_type:'blog'")

@@ -240,11 +240,28 @@ html[dir=rtl] pre,html[dir=rtl] code{text-align:left;font-family:ui-monospace,SF
 html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"],html[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 <style>@media (min-width:1001px){nav .links{gap:16px}nav .links a{white-space:nowrap}}.lang-switch{font-weight:600;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px!important;line-height:1.3}.lang-switch::after{display:none!important}@media (max-width:1000px){.lang-switch{align-self:flex-end;margin:6px 0}}</style>
+<style id="nav2">
+section[id]{scroll-margin-top:80px}
+.dd-menu.cols2{grid-template-columns:1fr 1fr;min-width:560px}
+.dd-menu small{display:block;color:#8F8DA6;font-size:12px;margin-top:2px}
+.dd-menu .dd-all{grid-column:1/-1;border-top:1px solid #1F1E2B;margin-top:4px;padding-top:12px!important;color:#C9B8F5!important}
+.dd>a .car{display:inline-block;font-size:10px;margin-inline-start:4px;opacity:.7;transition:transform .2s}
+html[dir=rtl] .dd-menu{left:auto;right:-16px}
+@media(min-width:1001px){nav .links{gap:18px}}
+@media(max-width:1000px){
+ nav.open .links .dd>.dd-menu{display:none}
+ nav.open .links .dd.open>.dd-menu{display:grid}
+ nav.open .links .dd>a{display:flex!important;justify-content:space-between;align-items:center;padding:13px 2px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06);color:#D9D7E6}
+ nav.open .links .dd.open>a .car{transform:rotate(180deg)}
+ .dd-menu.cols2{grid-template-columns:1fr;min-width:0}
+ .dd-menu small{display:none}
+}
+</style>
 </head><body>
 <nav id="nav"><div class="wrap">
-  <a class="brand" href="./" aria-label="وقار عظيم، الصفحة الرئيسية"><span class="mono">WA</span><span class="bname"><b>وقار عظيم</b><small>ووردبريس ولوحات بيانات · الرياض</small></span></a>
+  <a class="brand" href="./" aria-label="وقار عظيم، الرئيسية"><span class="mono">WA</span><span class="bname"><b>وقار عظيم</b><small>ووردبريس ولوحات بيانات · الرياض</small></span></a>
   <div class="links" id="navlinks">
-    <a href="./#web">أعمال ووردبريس</a><a href="./#projects">لوحات البيانات</a><div class="dd"><a href="services.html">الخدمات ▾</a><div class="dd-menu"><a href="services.html">جميع الخدمات</a><a href="wordpress-developer-riyadh.html">تطوير مواقع ووردبريس</a><a href="shopify-woocommerce-developer-saudi-arabia.html">تطوير متاجر Shopify و WooCommerce</a><a href="website-speed-optimization.html">تسريع المواقع</a><a href="arabic-rtl-website-development.html">مواقع عربية وثنائية اللغة (RTL)</a><a href="landing-page-design.html">تصميم صفحات الهبوط</a><a href="wordpress-maintenance-hosting.html">صيانة واستضافة ووردبريس</a></div></div><a href="./#help">ما أقدّمه</a><a href="./#demo">عرض حي</a><a href="./#skills">المهارات</a><a href="./#experience">الخبرات</a>
+    <div class="dd"><a href="./#web">الأعمال<span class="car">▾</span></a><div class="dd-menu"><a href="./#web">أعمال ووردبريس والمتاجر</a><a href="./#projects">لوحات البيانات</a><a href="./#demo">عرض حي</a><a href="./#experience">الخبرات</a><a href="./#skills">المهارات</a></div></div><div class="dd"><a href="services.html">الخدمات<span class="car">▾</span></a><div class="dd-menu cols2"><a href="wordpress-developer-riyadh.html">تطوير مواقع ووردبريس</a><a href="shopify-woocommerce-developer-saudi-arabia.html">متاجر Shopify و WooCommerce</a><a href="arabic-rtl-website-development.html" aria-current="page">مواقع عربية وثنائية اللغة</a><a href="landing-page-design.html">تصميم صفحات الهبوط</a><a href="website-speed-optimization.html">تسريع المواقع</a><a href="wordpress-maintenance-hosting.html">صيانة واستضافة ووردبريس</a><a class="dd-all" href="services.html">جميع الخدمات ←</a></div></div><div class="dd"><a href="services.html#industries">القطاعات<span class="car">▾</span></a><div class="dd-menu"><a href="website-design-accounting-firms.html">مكاتب المحاسبة والشركات المالية</a><a href="ecommerce-website-fashion-retail.html">متاجر الأزياء والتجزئة</a><a href="real-estate-construction-website.html">العقار والمقاولات</a><a href="website-restaurants-clinics-salons.html">المطاعم والعيادات والصالونات</a></div></div><div class="dd"><a href="services.html#locations">المدن<span class="car">▾</span></a><div class="dd-menu"><a href="wordpress-developer-riyadh.html">الرياض</a><a href="web-developer-jeddah.html">جدة</a><a href="web-developer-dammam-khobar.html">الدمام والخبر</a><a href="web-developer-makkah-madinah.html">مكة المكرمة والمدينة المنورة</a><a href="web-developer-dubai-uae.html">دبي والإمارات</a></div></div><a href="/ar/blog/">المدونة</a>
     <a class="lang-switch" href="../arabic-rtl-website-development.html" lang="en" hreflang="en">EN</a>
     <a class="cta btn sm" href="./#contact">تواصل معي</a>
   </div>
@@ -285,4 +302,5 @@ html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"],html[dir=rtl] .lt
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'',ev=null;if(/\.pdf$/i.test(h))ev='cv_download';else if(/wa\.me/.test(h))ev='whatsapp_click';else if(/linkedin\.com/.test(h))ev='linkedin_click';else if(/^mailto:/.test(h))ev='email_click';else if(/^https?:/.test(h)&&h.indexOf(location.host)<0)ev='project_click';if(ev)gtag('event',ev,{link_url:h,page_type:'service'});},true);</script>
 <script>(function(){var nav=document.getElementById('nav'),b=document.getElementById('burger'),bar=document.getElementById('navprog');if(!nav)return;b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);});nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});function s(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}addEventListener('scroll',s,{passive:true});s();})();</script>
+<script id="nav2js">(function(){var mq=window.matchMedia('(max-width:1000px)');document.querySelectorAll('nav .dd>a').forEach(function(a){a.addEventListener('click',function(e){if(!mq.matches)return;e.preventDefault();var d=a.parentNode,o=d.classList.contains('open');document.querySelectorAll('nav .dd.open').forEach(function(x){x.classList.remove('open')});if(!o)d.classList.add('open');var n=document.getElementById('nav');if(n)n.classList.add('open');});});})();</script>
 </body></html>
