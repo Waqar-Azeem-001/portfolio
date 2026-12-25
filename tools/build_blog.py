@@ -205,7 +205,7 @@ def shell_parts(lang):
     icon = re.search(r'<link rel="icon"[^>]*>', page)
     fonts = re.findall(r'<link rel="(?:preconnect|stylesheet)"[^>]*>', page)
     nav = re.search(r'<nav id="nav">.*?</nav>(?=\s*<header)', page, flags=re.S).group(0)
-    footer = re.search(r"<footer>.*?</footer>", page, flags=re.S).group(0)
+    footer = re.search(r"<footer[^>]*>.*?</footer>", page, flags=re.S).group(0)
     tail = page[page.index("</footer>") + len("</footer>"):]
     tail = tail.replace("</body>", "").replace("</html>", "").strip()
     nav = absolutize(nav, cfg["shell_dir"])
