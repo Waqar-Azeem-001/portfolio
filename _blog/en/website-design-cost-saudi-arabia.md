@@ -41,7 +41,7 @@ A bilingual site is more than a translation. The Arabic version needs a right-to
 A ready template saves time and money. A custom design makes you look different from competitors, but takes longer to design and review.
 
 ### Platform
-WordPress suits most company websites because you can edit the content yourself. Online stores need Shopify, WooCommerce or a Saudi platform such as Salla. See my [WordPress development service in Riyadh](/wordpress-developer-riyadh.html) and [Shopify and WooCommerce store development](/shopify-woocommerce-developer-saudi-arabia.html).
+WordPress suits most company websites because you can edit the content yourself. Online stores need Shopify, WooCommerce or a Saudi platform such as Salla. See my [WordPress development service in Riyadh](/wordpress-developer-riyadh.html) and my pages on [Shopify development in Riyadh](/shopify-developer-riyadh.html) and [WooCommerce development in Saudi Arabia](/woocommerce-development-saudi-arabia.html).
 
 ### Extra features
 Bookings, online payments, CRM or accounting integrations, price calculators and dashboards all add cost because they need development and testing.
