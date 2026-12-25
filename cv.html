@@ -506,83 +506,25 @@ nav .links .dd-menu a:hover{background:rgba(224,122,185,.12);color:#fff}
 <script>document.documentElement.classList.add('js');
 function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=i.dataset.live}else i.remove()}</script>
 <style>@media (min-width:1001px){nav .links{gap:16px}nav .links a{white-space:nowrap}}.lang-switch{font-weight:600;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px!important;line-height:1.3}.lang-switch::after{display:none!important}@media (max-width:1000px){.lang-switch{align-self:flex-start;margin:6px 0}}</style>
-<style id="nav2">
-section[id]{scroll-margin-top:80px}
-.dd-menu.cols2{grid-template-columns:1fr 1fr;min-width:560px}
-.dd-menu small{display:block;color:#8F8DA6;font-size:12px;margin-top:2px}
-.dd-menu .dd-all{grid-column:1/-1;border-top:1px solid #1F1E2B;margin-top:4px;padding-top:12px!important;color:#C9B8F5!important}
-.dd>a .car{display:inline-block;font-size:10px;margin-inline-start:4px;opacity:.7;transition:transform .2s}
-html[dir=rtl] .dd-menu{left:auto;right:-16px}
-@media(min-width:1001px){nav .links{gap:18px}}
-@media(max-width:1000px){
- nav.open .links .dd>.dd-menu{display:none}
- nav.open .links .dd.open>.dd-menu{display:grid}
- nav.open .links .dd>a{display:flex!important;justify-content:space-between;align-items:center;padding:13px 2px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06);color:#D9D7E6}
- nav.open .links .dd.open>a .car{transform:rotate(180deg)}
- .dd-menu.cols2{grid-template-columns:1fr;min-width:0}
- .dd-menu small{display:none}
-}
-</style>
-<style id="foot4">
-footer.fa{padding:80px 0 0!important;background:radial-gradient(900px 420px at 80% 0%,rgba(140,157,255,.10),transparent 60%),#000;color:#A9A7BC;font-size:15px;border-top:1px solid rgba(255,255,255,.06)}
-footer.fa .wrap{display:block!important}
-.fa-card{position:relative;border-radius:28px;padding:52px;background:linear-gradient(135deg,rgba(236,128,184,.16),rgba(140,157,255,.14));border:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center;overflow:hidden}
-.fa-card::before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(236,128,184,.6),transparent 40%,rgba(140,157,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.fa-card::after{content:"";position:absolute;inset:auto -140px -180px auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,157,255,.35),transparent);pointer-events:none}
-.fa-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(61,220,132,.12);color:#9BF0C0;font-size:13px;margin-bottom:18px}
-.fa-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC84}
-.fa-card h2{margin:0 0 14px;color:#fff;font-size:46px;line-height:1.12;font-weight:600;letter-spacing:-.01em}
-html[dir=rtl] .fa-card h2{letter-spacing:0;line-height:1.35}
-.fa-card h2 span{background:linear-gradient(90deg,#EC80B8,#B9C3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fa-card p{margin:0;font-size:16px;line-height:1.7;max-width:520px}
-.fa-stats{display:flex;gap:30px;margin-top:26px}
-.fa-stats strong{display:block;color:#fff;font-size:26px;font-weight:600;line-height:1.1}
-.fa-stats span{font-size:12.5px;color:#9C9AB0}
-.fa-acts{display:grid;gap:12px;position:relative;z-index:1}
-.fa-acts a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
-.fa-acts a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
-.fa-acts .tx{display:grid;flex:1;font-size:15.5px}.fa-acts small{color:#A9A7BC;font-size:12.5px}
-html[dir=rtl] .fa-acts small[dir=ltr]{text-align:right}
-.fa-acts .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
-.fa-acts a.wa .ic{background:#25D366;color:#04130a}
-html[dir=rtl] .fa .arr{transform:scaleX(-1)}
-html[dir=rtl] .fa-acts a{direction:rtl}
-.fa-clients{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap;padding:40px 0 8px}
-.fa-clients b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6F6D84;font-weight:600}
-html[dir=rtl] .fa-clients b{letter-spacing:0;font-size:13.5px}
-.fa-clients span{color:#7E7C93;font-size:16px;font-weight:600;letter-spacing:.01em}
-.fa-grid{display:grid;grid-template-columns:1.25fr 1.2fr 1.1fr 1fr .9fr;gap:40px;padding:48px 0 40px;border-top:1px solid rgba(255,255,255,.08);margin-top:32px}
-.fa-grid b{display:block;color:#fff;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
-html[dir=rtl] .fa-grid b{letter-spacing:0;font-size:14.5px}
-.fa-grid .col a{display:block;color:#A9A7BC;text-decoration:none;padding:5px 0;white-space:nowrap;width:fit-content}
-.fa-grid .col a:hover{color:#fff}
-.fa-brand p{margin:14px 0 18px;line-height:1.7;max-width:270px}
-.fa-name{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600;font-size:20px;text-decoration:none}
-.fa-name i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#0B0B12;background:linear-gradient(135deg,#EC80B8,#F6E6F0 45%,#B9C3FF 70%,#8C9DFF)}
-.fa-soc{display:flex;gap:10px}
-.fa-soc a{width:40px;height:40px;border-radius:11px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#E7E5F2;text-decoration:none;font-size:13px;font-weight:600}
-.fa-soc a:hover{background:rgba(255,255,255,.08)}
-.fa-word{white-space:nowrap;text-align:center;font-size:clamp(44px,11.2vw,150px);font-weight:700;line-height:.8;letter-spacing:-.045em;background:linear-gradient(180deg,rgba(236,128,184,.28),rgba(140,157,255,.14) 45%,rgba(0,0,0,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px;user-select:none;direction:ltr}
-.fa-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 28px;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px}
-.fa-bar .lk{display:flex;gap:20px;flex-wrap:wrap}
-.fa-bar a{color:#A9A7BC;text-decoration:none}
-.fa-bar a:hover{color:#fff}
-@media(max-width:1000px){.fa-card{grid-template-columns:1fr;padding:32px}.fa-grid{grid-template-columns:1fr 1fr}.fa-brand{grid-column:1/-1}}
-@media(max-width:560px){footer.fa{padding-top:48px!important}.fa-card{padding:26px;border-radius:22px}.fa-card h2{font-size:32px}.fa-stats{gap:20px}.fa-clients span{font-size:14px}.fa-grid .col a{white-space:normal}.fa-bar{padding-bottom:96px}}
+<style id="cvcss">
+.cvnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cvnav .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.cvnav .brand i{font-style:normal;font-weight:700;font-size:14px;color:#111;background:linear-gradient(135deg,#FFB3DA,#B9C3FF);border-radius:10px;width:40px;height:40px;display:grid;place-items:center}
+.cvnav .brand span{display:flex;flex-direction:column;line-height:1.2}.cvnav .brand small{color:#9a9aa5;font-size:12px}
+.cvl{display:flex;align-items:center;gap:22px}.cvl a{color:#cfcfd6;text-decoration:none;font-size:15px}.cvl a:hover{color:#fff}
+.cvl .cvb{background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:500}
+@media(max-width:700px){.cvl a:not(.cvb){display:none}}
+.hero .actions{flex-wrap:wrap}
+footer.cvf{border-top:1px solid rgba(255,255,255,.08);padding:80px 0 40px;text-align:center}
+footer.cvf .wrap{display:block}
+footer.cvf h2{color:#fff;font-size:clamp(32px,5vw,52px);margin:0 0 12px}footer.cvf p{color:#a6a6b0;margin:0 auto 28px;max-width:560px}
+.cvf-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px}footer.cvf small{color:#77777f}
 </style>
 </head>
 <body>
 <div class="scroll-bar" aria-hidden="true"></div>
 
-<nav id="nav"><div class="wrap">
-  <a class="brand" href="#" aria-label="Waqar Azeem, home"><span class="mono">WA</span><span class="bname"><b>Waqar Azeem</b><small>WordPress &amp; Dashboards · Riyadh</small></span></a>
-  <div class="links" id="navlinks">
-    <div class="dd"><a href="#web">Work<span class="car">▾</span></a><div class="dd-menu"><a href="#web">WordPress &amp; e-commerce work</a><a href="#projects">Dashboards &amp; data projects</a><a href="#demo">Live demo</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div></div><div class="dd"><a href="services.html">Services<span class="car">▾</span></a><div class="dd-menu cols2"><a href="wordpress-developer-riyadh.html">WordPress development</a><a href="shopify-developer-riyadh.html">Shopify development</a><a href="woocommerce-development-saudi-arabia.html">WooCommerce development</a><a href="shopify-woocommerce-developer-saudi-arabia.html">Shopify vs WooCommerce stores</a><a href="arabic-rtl-website-development.html">Arabic &amp; bilingual RTL websites</a><a href="landing-page-design.html">Landing page design</a><a href="website-speed-optimization.html">Website speed optimization</a><a href="wordpress-maintenance-hosting.html">WordPress maintenance &amp; hosting</a><a href="power-bi">Power BI &amp; data dashboards</a><a href="ai-integration.html">AI chatbots &amp; automation</a><a class="dd-all" href="services.html">All services →</a></div></div><div class="dd"><a href="services.html#industries">Industries<span class="car">▾</span></a><div class="dd-menu cols2"><a href="website-design-accounting-firms.html">Accounting &amp; finance firms</a><a href="ecommerce-website-fashion-retail.html">Fashion &amp; retail stores</a><a href="real-estate-construction-website.html">Real estate &amp; construction</a><a href="website-restaurants-clinics-salons.html">Restaurants, clinics &amp; salons</a><a href="automotive-dealer-website.html">Automotive</a><a href="logistics-transport-website.html">Logistics &amp; transport</a><a href="education-training-website.html">Education &amp; training</a><a href="healthcare-pharma-website.html">Healthcare &amp; pharma</a><a href="technology-software-company-website.html">Technology &amp; software</a><a href="interior-design-website.html">Interior design &amp; fit-out</a><a href="manufacturing-industrial-website.html">Manufacturing &amp; industrial</a><a class="dd-all" href="services.html#industries">All industries →</a></div></div><div class="dd"><a href="services.html#locations">Locations<span class="car">▾</span></a><div class="dd-menu"><a href="wordpress-developer-riyadh.html">Riyadh</a><a href="web-developer-jeddah.html">Jeddah</a><a href="web-developer-dammam-khobar.html">Dammam &amp; Khobar</a><a href="web-developer-makkah-madinah.html">Makkah &amp; Madinah</a><a href="web-developer-dubai-uae.html">Dubai &amp; UAE</a></div></div><a href="/blog/">Blog</a>
-    <a class="lang-switch" href="ar/" lang="ar" hreflang="ar">عربي</a>
-    <a class="cta btn sm" href="#contact">Contact</a>
-  </div>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
-</div><i class="nav-progress" id="navprog"></i></nav>
+<nav id="nav" class="cvnav"><div class="wrap"><a class="brand" href="#"><i>WA</i><span><b>Waqar Azeem</b><small>Web Developer · Riyadh</small></span></a><div class="cvl"><a href="#web">Work</a><a href="#projects">Dashboards</a><a href="#experience">Experience</a><a class="cvb" href="Waqar-Azeem-CV.pdf" target="_blank" rel="noopener">Download CV</a></div></div></nav>
 <header class="wrap hero">
   <div class="art" aria-hidden="true">
   <svg class="orb" viewBox="0 0 640 640">
@@ -612,9 +554,10 @@ html[dir=rtl] .fa-grid b{letter-spacing:0;font-size:14.5px}
     <p class="lead">8+ years and 240+ websites and stores delivered. Now Senior Web Developer at Insights KSA in Riyadh, building WordPress sites, custom dashboards, calculators and client portals. Available to join immediately.</p>
     <div class="actions">
       <a class="btn wa-cta" href="Waqar-Azeem-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-      <a class="btn ghost" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20portfolio%20on%20LinkedIn" target="_blank" rel="noopener">Message me on WhatsApp</a>
+      <a class="btn ghost" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20portfolio%20on%20LinkedIn" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="tel:+966558720153">Call</a>
     </div>
-    <p class="cv-line"><a href="https://www.linkedin.com/in/waqar-azeem" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Waqar-Azeem-001" target="_blank" rel="noopener">GitHub</a> · usually replies the same day</p>
+    <p class="cv-line">Usually replies the same day</p>
   </div>
   <aside class="facts" aria-label="Quick facts">
     <div><span>Current role</span><strong>Senior Web Developer, Insights KSA (Riyadh)</strong></div>
@@ -631,47 +574,6 @@ html[dir=rtl] .fa-grid b{letter-spacing:0;font-size:14.5px}
   <div class="stat reveal d2"><i class="si" aria-hidden="true">📊</i><b data-count="50" data-suffix="+">50+</b><span>custom dashboards and web tools</span></div>
   <div class="stat reveal d3"><i class="si" aria-hidden="true">⚡</i><b data-count="60" data-suffix="%">60%</b><span>less manual calculation time</span></div>
 </div>
-
-<div class="marquee" aria-label="Languages and tools I use">
-  <div class="mq-track">
-    <div class="mq-set"><span>WordPress</span><span>WooCommerce</span><span>Elementor</span><span>Shopify</span><span>PHP</span><span>JavaScript</span><span>HTML & CSS</span><span>MySQL</span><span>Custom themes & plugins</span><span>Arabic RTL</span><span>Git & GitHub</span><span>Server management</span><span>Excel</span><span>SQL</span><span>Python</span><span>Power BI</span><span>pandas</span><span>Power Query</span></div>
-    <div class="mq-set" aria-hidden="true"><span>WordPress</span><span>WooCommerce</span><span>Elementor</span><span>Shopify</span><span>PHP</span><span>JavaScript</span><span>HTML & CSS</span><span>MySQL</span><span>Custom themes & plugins</span><span>Arabic RTL</span><span>Git & GitHub</span><span>Server management</span><span>Excel</span><span>SQL</span><span>Python</span><span>Power BI</span><span>pandas</span><span>Power Query</span></div>
-  </div>
-</div>
-
-<section id="experience"><div class="wrap">
-  <p class="eyebrow">Background</p>
-  <h2>Experience</h2>
-  <div class="timeline" id="tl">
-    <div class="job reveal"><div class="when">Jan 2023 – Present</div><h3>Senior Web Developer</h3><div class="where">Insights KSA · Riyadh (Hybrid)</div>
-      <p>Custom dashboards, calculators and portfolio sites for an accounting firm and its clients; WordPress sites; Excel and SQL to prepare the data behind them; automated accounting tools that cut manual calculation time by 60%.</p></div>
-    <div class="job reveal"><div class="when">Jan 2022 – Dec 2022</div><h3>Senior WordPress Developer</h3><div class="where">KryptoMind (Pvt) Ltd · Lahore</div>
-      <p>WordPress sites for blockchain, e-commerce and marketing clients; themes, plugins and integrations.</p></div>
-    <div class="job reveal"><div class="when">May 2021 – Dec 2021</div><h3>WordPress Developer</h3><div class="where">Rankiz E-Venue · UAE</div>
-      <p>Responsive e-commerce and marketing websites.</p></div>
-    <div class="job reveal"><div class="when">Aug 2018 – May 2021</div><h3>WordPress Developer</h3><div class="where"><a href="https://e-techmarketing.com/" target="_blank" rel="noopener">E-Tech Marketing ↗</a> · Islamabad</div>
-      <p>Client websites, server management and production maintenance.</p></div>
-  </div>
-  <div class="cert reveal">
-    <div><b>IBM Data Analyst Professional Certificate</b> <span style="color:var(--muted)">· IBM / Coursera, Nov 2025</span>
-      <p>Python for Data Science, Data Analysis and Visualization with Python, Databases and SQL, Excel for Data Analysis, Capstone Project.</p></div>
-  </div>
-  <div class="cert reveal">
-    <div><b>Bachelor's in Computer Science</b> <span style="color:var(--muted)">· Federal Urdu University, Islamabad, 2016 – 2020</span>
-      <p>Languages: English (professional), Urdu (native).</p></div>
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <p class="eyebrow">What I work with</p>
-  <h2>Skills</h2>
-  <div class="skills">
-    <div class="skill reveal"><h3>WordPress &amp; E-commerce</h3><p>WordPress, custom themes and plugins, Elementor, WooCommerce, Shopify, Arabic RTL sites</p><div class="bar"><i style="--w:95%"></i></div></div>
-    <div class="skill reveal d1"><h3>Web Development</h3><p>PHP, JavaScript, HTML, CSS, MySQL, custom dashboards and calculators, server management</p><div class="bar"><i style="--w:90%"></i></div></div>
-    <div class="skill reveal d2"><h3>Data Analysis <small style="font-weight:400;color:var(--muted)">· growing</small></h3><p>Excel, SQL, Python (pandas, NumPy), data cleaning. IBM certified, building projects</p><div class="bar"><i style="--w:70%"></i></div></div>
-    <div class="skill reveal d3"><h3>Business Intelligence <small style="font-weight:400;color:var(--muted)">· learning</small></h3><p>Power BI, Power Query, DAX basics, KPI and dashboard design</p><div class="bar"><i style="--w:60%"></i></div></div>
-  </div>
-</div></section>
 
 <section id="web"><div class="wrap">
   <p class="eyebrow">Main work</p>
@@ -929,118 +831,43 @@ html[dir=rtl] .fa-grid b{letter-spacing:0;font-size:14.5px}
   </div>
 </div></section>
 
-<section id="demo"><div class="wrap">
-  <p class="eyebrow">Try it</p>
-  <h2>A live sample dashboard</h2>
-  <div class="demo reveal">
-    <div class="demo-top">
-      <div class="seg" role="group" aria-label="Measure">
-        <button type="button" data-m="rev" aria-pressed="true">Revenue</button><button type="button" data-m="exp" aria-pressed="false">Expenses</button><button type="button" data-m="np" aria-pressed="false">Net profit</button>
-      </div>
-      <small>Sample data for a fictional Riyadh trading company, FY2025 (SAR thousands)</small>
-    </div>
-    <div class="kpis">
-      <div class="kpi"><span id="k1l">Total</span><b id="k1">–</b></div>
-      <div class="kpi"><span>Monthly average</span><b id="k2">–</b></div>
-      <div class="kpi"><span>Best month</span><b id="k3">–</b></div>
-      <div class="kpi"><span>H2 vs H1</span><b id="k4">–</b></div>
-    </div>
-    <div class="chart" id="chart" role="img" aria-label="Monthly bar chart"></div>
-    <p class="insight" id="ins"></p>
+<section id="experience"><div class="wrap">
+  <p class="eyebrow">Background</p>
+  <h2>Experience</h2>
+  <div class="timeline" id="tl">
+    <div class="job reveal"><div class="when">Jan 2023 – Present</div><h3>Senior Web Developer</h3><div class="where">Insights KSA · Riyadh (Hybrid)</div>
+      <p>Custom dashboards, calculators and portfolio sites for an accounting firm and its clients; WordPress sites; Excel and SQL to prepare the data behind them; automated accounting tools that cut manual calculation time by 60%.</p></div>
+    <div class="job reveal"><div class="when">Jan 2022 – Dec 2022</div><h3>Senior WordPress Developer</h3><div class="where">KryptoMind (Pvt) Ltd · Lahore</div>
+      <p>WordPress sites for blockchain, e-commerce and marketing clients; themes, plugins and integrations.</p></div>
+    <div class="job reveal"><div class="when">May 2021 – Dec 2021</div><h3>WordPress Developer</h3><div class="where">Rankiz E-Venue · UAE</div>
+      <p>Responsive e-commerce and marketing websites.</p></div>
+    <div class="job reveal"><div class="when">Aug 2018 – May 2021</div><h3>WordPress Developer</h3><div class="where"><a href="https://e-techmarketing.com/" target="_blank" rel="noopener">E-Tech Marketing ↗</a> · Islamabad</div>
+      <p>Client websites, server management and production maintenance.</p></div>
+  </div>
+  <div class="cert reveal">
+    <div><b>IBM Data Analyst Professional Certificate</b> <span style="color:var(--muted)">· IBM / Coursera, Nov 2025</span>
+      <p>Python for Data Science, Data Analysis and Visualization with Python, Databases and SQL, Excel for Data Analysis, Capstone Project.</p></div>
+  </div>
+  <div class="cert reveal">
+    <div><b>Bachelor's in Computer Science</b> <span style="color:var(--muted)">· Federal Urdu University, Islamabad, 2016 – 2020</span>
+      <p>Languages: English (professional), Urdu (native).</p></div>
   </div>
 </div></section>
 
-<section id="help"><div class="wrap">
-  <p class="eyebrow">How I can help your team</p>
-  <h2>What I bring</h2>
+<section id="skills"><div class="wrap">
+  <p class="eyebrow">What I work with</p>
+  <h2>Skills</h2>
   <div class="skills">
-    <div class="skill reveal"><h3>🌐 WordPress websites</h3><p>Custom themes, plugins, Elementor builds, speed, SEO basics and security, plus hosting and server management.</p></div>
-    <div class="skill reveal d1"><h3>🛒 Online stores</h3><p>WooCommerce and Shopify stores, including bilingual Arabic / English (RTL) shops, payments and product setup.</p></div>
-    <div class="skill reveal d2"><h3>📊 Custom dashboards &amp; tools</h3><p>JavaScript dashboards, calculators and client portals built for Insights KSA, including tools that cut manual calculation time by 60%.</p></div>
-    <div class="skill reveal d3"><h3>📈 Growing in data analysis</h3><p>SQL, Excel, Python and Power BI (IBM Data Analyst certified). I build data projects like the dashboards here, but haven't yet held a dedicated data analyst job.</p></div>
-  </div>
-</div></section>
-
-<section id="code"><div class="wrap">
-  <p class="eyebrow">Under the hood</p>
-  <h2>A taste of my code</h2>
-  <div class="code reveal">
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-t="sql">SQL</button><button type="button" role="tab" aria-selected="false" data-t="py">Python</button><button type="button" role="tab" aria-selected="false" data-t="dax">DAX</button>
-    </div>
-<pre data-p="sql"><span class="c">-- Monthly revenue, VAT and growth by branch</span>
-<span class="k">SELECT</span> branch,
-       DATE_TRUNC(<span class="s">'month'</span>, invoice_date)            <span class="k">AS</span> month,
-       SUM(net_amount)                               <span class="k">AS</span> revenue,
-       SUM(net_amount) * <span class="s">0.15</span>                        <span class="k">AS</span> vat_due,
-       SUM(net_amount) / LAG(SUM(net_amount))
-         <span class="k">OVER</span> (<span class="k">PARTITION BY</span> branch <span class="k">ORDER BY</span> DATE_TRUNC(<span class="s">'month'</span>, invoice_date)) - <span class="s">1</span> <span class="k">AS</span> mom_growth
-<span class="k">FROM</span>   sales_invoices
-<span class="k">WHERE</span>  status = <span class="s">'posted'</span>
-<span class="k">GROUP BY</span> branch, month
-<span class="k">ORDER BY</span> branch, month;</pre>
-<pre data-p="py" hidden><span class="c"># Clean a ledger export and flag unusual expenses</span>
-<span class="k">import</span> pandas <span class="k">as</span> pd
-
-df = pd.read_excel(<span class="s">"ledger_2025.xlsx"</span>, parse_dates=[<span class="s">"date"</span>])
-df = df.dropna(subset=[<span class="s">"amount"</span>]).drop_duplicates(<span class="s">"voucher_no"</span>)
-df[<span class="s">"month"</span>] = df[<span class="s">"date"</span>].dt.to_period(<span class="s">"M"</span>)
-
-monthly = df.pivot_table(index=<span class="s">"month"</span>, columns=<span class="s">"account"</span>,
-                         values=<span class="s">"amount"</span>, aggfunc=<span class="s">"sum"</span>).fillna(<span class="s">0</span>)
-z = (monthly - monthly.mean()) / monthly.std()
-alerts = z[z.abs() &gt; <span class="s">2</span>].stack()        <span class="c"># months more than 2σ from normal</span>
-print(alerts.sort_values(ascending=<span class="k">False</span>).head(<span class="s">10</span>))</pre>
-<pre data-p="dax" hidden><span class="c">-- Power BI measures for a finance dashboard</span>
-Revenue = <span class="k">SUM</span> ( Sales[NetAmount] )
-
-Revenue LY = <span class="k">CALCULATE</span> ( [Revenue], <span class="k">SAMEPERIODLASTYEAR</span> ( 'Date'[Date] ) )
-
-Revenue YoY % = <span class="k">DIVIDE</span> ( [Revenue] - [Revenue LY], [Revenue LY] )
-
-Gross Margin % =
-<span class="k">DIVIDE</span> ( [Revenue] - <span class="k">SUM</span> ( Sales[Cost] ), [Revenue] )</pre>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <div class="contact reveal">
-    <p class="eyebrow" style="color:#48C2B3">Let's talk</p>
-    <h2>Open to WordPress, web and dashboard developer roles in Saudi Arabia or remote, and to junior data analyst roles</h2>
-    <p>Based in Riyadh and available to join immediately. The quickest way to reach me is WhatsApp.</p>
-    <div class="rows">
-      <div><span>WhatsApp (KSA)</span><a href="https://wa.me/966558720153">+966 55 872 0153</a></div>
-      <div><span>Email</span><a href="mailto:waqarazeem54@gmail.com">waqarazeem54@gmail.com</a></div>
-      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/waqar-azeem" target="_blank" rel="noopener">linkedin.com/in/waqar-azeem</a></div>
-      <div><span>GitHub</span><a href="https://github.com/Waqar-Azeem-001" target="_blank" rel="noopener">github.com/Waqar-Azeem-001</a></div>
-      <div><span>Location</span><span style="color:#F4F2EC">Riyadh, Saudi Arabia · Pakistani national</span></div>
-    </div>
-    <a class="btn" href="Waqar-Azeem-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+    <div class="skill reveal"><h3>WordPress &amp; E-commerce</h3><p>WordPress, custom themes and plugins, Elementor, WooCommerce, Shopify, Arabic RTL sites</p><div class="bar"><i style="--w:95%"></i></div></div>
+    <div class="skill reveal d1"><h3>Web Development</h3><p>PHP, JavaScript, HTML, CSS, MySQL, custom dashboards and calculators, server management</p><div class="bar"><i style="--w:90%"></i></div></div>
+    <div class="skill reveal d2"><h3>Data Analysis <small style="font-weight:400;color:var(--muted)">· growing</small></h3><p>Excel, SQL, Python (pandas, NumPy), data cleaning. IBM certified, building projects</p><div class="bar"><i style="--w:70%"></i></div></div>
+    <div class="skill reveal d3"><h3>Business Intelligence <small style="font-weight:400;color:var(--muted)">· learning</small></h3><p>Power BI, Power Query, DAX basics, KPI and dashboard design</p><div class="bar"><i style="--w:60%"></i></div></div>
   </div>
 </div></section>
 
 <a class="wa-float" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20portfolio%20on%20LinkedIn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></a>
-<footer class="fa"><div class="wrap">
-  <div class="fa-card">
-    <div><span class="fa-badge">Replies the same day</span><h2>Let's <span>work together.</span></h2><p>Have a project or a role in mind? Message me on WhatsApp and I'll reply the same day.</p><div class="fa-stats"><div><strong>8+</strong><span>years</span></div><div><strong>240+</strong><span>sites delivered</span></div><div><strong>9</strong><span>countries</span></div></div></div>
-    <div class="fa-acts">
-      <a class="wa" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20portfolio%20on%20LinkedIn" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span><span class="tx">Chat on WhatsApp<small dir="ltr">+966 55 872 0153</small></span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="mailto:waqarazeem54@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="tx">Email me<small dir="ltr">waqarazeem54@gmail.com</small></span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="./#contact"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="tx">Based in Riyadh<small>Working across KSA &amp; UAE</small></span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </div>
-  </div>
-  <div class="fa-clients"><b>Selected clients</b><span dir="ltr">Insights KSA</span><span dir="ltr">Dentelle Riyadh</span><span dir="ltr">Gargash Auto</span><span dir="ltr">Bestax</span><span dir="ltr">53 West 53</span><span dir="ltr">KryptoMind</span><span dir="ltr">La Vista Interiors</span><span dir="ltr">Puma Freight</span><span dir="ltr">TecBrix</span><span dir="ltr">Logitrain</span></div>
-  <div class="fa-grid">
-    <div class="fa-brand"><a class="fa-name" href="./"><i>WA</i>Waqar Azeem</a><p>WordPress, Shopify and dashboard developer in Riyadh. Available to join immediately.</p>
-      <div class="fa-soc"><a href="https://www.linkedin.com/in/waqar-azeem" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/Waqar-Azeem-001" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="https://wa.me/966558720153" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></a></div></div>
-    <div class="col"><b>Services</b><a href="wordpress-developer-riyadh.html">WordPress development</a><a href="shopify-developer-riyadh.html">Shopify development</a><a href="woocommerce-development-saudi-arabia.html">WooCommerce development</a><a href="arabic-rtl-website-development.html">Arabic RTL websites</a><a href="landing-page-design.html">Landing pages</a><a href="website-speed-optimization.html">Speed optimization</a><a href="wordpress-maintenance-hosting.html">Maintenance &amp; hosting</a><a href="power-bi">Power BI &amp; dashboards</a><a href="ai-integration.html">AI chatbots &amp; automation</a></div>
-    <div class="col"><b>Industries</b><a href="website-design-accounting-firms.html">Accounting &amp; finance</a><a href="ecommerce-website-fashion-retail.html">Fashion &amp; retail</a><a href="real-estate-construction-website.html">Real estate</a><a href="automotive-dealer-website.html">Automotive</a><a href="healthcare-pharma-website.html">Healthcare &amp; pharma</a><a href="education-training-website.html">Education &amp; training</a><a href="services.html#industries">All industries →</a></div>
-    <div class="col"><b>Locations</b><a href="wordpress-developer-riyadh.html">Riyadh</a><a href="web-developer-jeddah.html">Jeddah</a><a href="web-developer-dammam-khobar.html">Dammam &amp; Khobar</a><a href="web-developer-makkah-madinah.html">Makkah &amp; Madinah</a><a href="web-developer-dubai-uae.html">Dubai &amp; UAE</a></div>
-    <div class="col"><b>Work</b><a href="/blog/">Blog</a><a href="./#web">WordPress work</a><a href="./#projects">Dashboards</a><a href="./#demo">Live demo</a><a href="Waqar-Azeem-CV.pdf">Download CV</a></div>
-  </div>
-  <div class="fa-word" aria-hidden="true">Waqar Azeem</div>
-  <div class="fa-bar"><small>© <span id="yr">2026</span> Waqar Azeem. All rights reserved.</small><span class="lk"><a href="ar/" lang="ar">عربي</a><a href="services.html">Services</a><a href="/blog/">Blog</a><a href="#" class="ftop">Back to top ↑</a></span></div>
-</div><script>(function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();</script></footer>
+<footer class="cvf"><div class="wrap"><h2>Let's talk</h2><p>Open to web, WordPress and dashboard developer roles. Based in Riyadh and available to join immediately.</p><div class="cvf-b"><a class="btn wa-cta" href="Waqar-Azeem-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn ghost" href="https://wa.me/966558720153?text=Hi%20Waqar%2C%20I%20saw%20your%20portfolio%20on%20LinkedIn" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+966558720153">Call</a><a class="btn ghost" href="mailto:waqarazeem54@gmail.com">Email</a></div><small>© <span id="yr">2026</span> Waqar Azeem</small></div></footer>
+
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script>
 (()=>{
@@ -1096,16 +923,6 @@ document.querySelectorAll('.case-btn').forEach(b=>b.addEventListener('click',()=
 document.querySelectorAll('.case-modal').forEach(d=>{d.querySelector('.cm-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 </script>
 <script>
-(function(){var nav=document.getElementById('nav'),b=document.getElementById('burger'),bar=document.getElementById('navprog');
-b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
-nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});
-var links=[].slice.call(nav.querySelectorAll('.links a:not(.cta)')).filter(function(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'&&h.length>1;});
-function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
-var cur=null;links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=120)cur=a;});
-links.forEach(function(a){a.classList.toggle('active',a===cur);});}
-addEventListener('scroll',onScroll,{passive:true});onScroll();})();
-</script>
-<script>
 /* Click tracking for Google Analytics: runs only once the GA tag is on the page */
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;
@@ -1119,6 +936,5 @@ document.addEventListener('click',function(e){
   if(ev)gtag('event',ev,p);
 },true);
 </script>
-<script id="nav2js">(function(){var mq=window.matchMedia('(max-width:1000px)');document.querySelectorAll('nav .dd>a').forEach(function(a){a.addEventListener('click',function(e){if(!mq.matches)return;e.preventDefault();var d=a.parentNode,o=d.classList.contains('open');document.querySelectorAll('nav .dd.open').forEach(function(x){x.classList.remove('open')});if(!o)d.classList.add('open');var n=document.getElementById('nav');if(n)n.classList.add('open');});});})();</script>
 </body>
 </html>
