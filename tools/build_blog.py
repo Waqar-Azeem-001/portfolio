@@ -492,7 +492,7 @@ def build_index(posts, lang, parts):
 <p class="lead">{cfg['blog_lead']}</p>
 </div></header>
 <main><section><div class="wrap">{grid}</div></section></main>
-{set_footer_lang(parts['footer'], f"/{LANG[other]['out']}/")}
+{re.sub(r'(<a class="wa" href=")[^"]*', lambda m: m.group(1) + "https://wa.me/966558720153?text=" + quote_text("مرحباً وقار، قرأت مدونتك" if lang == "ar" else "Hi Waqar, I read your blog"), set_footer_lang(parts['footer'], f"/{LANG[other]['out']}/"), count=1)}
 {parts['tail']}
 </body></html>
 """
@@ -511,6 +511,11 @@ HOME = {
 
 
 HOME_BLOG_SECTION = False  # blog list removed from home pages (Dec 2026); menu and footer still link to /blog/
+
+
+def quote_text(t):
+    from urllib.parse import quote
+    return quote(t)
 
 
 def update_home(posts, lang):
