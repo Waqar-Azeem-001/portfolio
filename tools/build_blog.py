@@ -510,12 +510,15 @@ HOME = {
 }
 
 
+HOME_BLOG_SECTION = False  # blog list removed from home pages (Dec 2026); menu and footer still link to /blog/
+
+
 def update_home(posts, lang):
     h = HOME[lang]
     cfg = LANG[lang]
     page = read(h["file"])
     page = re.sub(r"\n?<!--BLOG:START-->.*?<!--BLOG:END-->\n?", "\n", page, flags=re.S)
-    if posts:
+    if posts and HOME_BLOG_SECTION:
         css = BLOG_CSS.strip()
         block = (f'<!--BLOG:START-->{css}\n<section id="blog"><div class="wrap">'
                  f'<p class="eyebrow">{h["eyebrow"]}</p><h2>{h["h"]}</h2>'
