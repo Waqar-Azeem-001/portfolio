@@ -511,6 +511,32 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "WebSite",
+   "@id": "https://waqarazeem.dev/#website",
+   "url": "https://waqarazeem.dev/",
+   "name": "Waqar Azeem – WordPress Developer",
+   "publisher": {
+    "@id": "https://waqarazeem.dev/#person"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://waqarazeem.dev/ar/#webpage",
+   "url": "https://waqarazeem.dev/ar/",
+   "name": "وقار عظيم – مطوّر ووردبريس في الرياض، السعودية",
+   "description": "مطوّر ووردبريس في الرياض بخبرة +8 سنوات: مواقع ومتاجر WooCommerce و Shopify ومواقع عربية RTL ولوحات بيانات مخصصة. 132 موقعاً في 9 دول.",
+   "inLanguage": "ar",
+   "isPartOf": {
+    "@id": "https://waqarazeem.dev/#website"
+   },
+   "about": {
+    "@id": "https://waqarazeem.dev/#person"
+   },
+   "mainEntity": {
+    "@id": "https://waqarazeem.dev/#business"
+   }
+  },
+  {
    "@type": "Person",
    "@id": "https://waqarazeem.dev/#person",
    "name": "وقار عظيم",
@@ -544,8 +570,9 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
     "Custom dashboards"
    ],
    "sameAs": [
-    "https://www.linkedin.com/in/waqar-azeem",
-    "https://github.com/Waqar-Azeem-001"
+    "https://www.linkedin.com/in/waqar-azeem-587b0942a",
+    "https://github.com/Waqar-Azeem-001",
+    "https://www.instagram.com/waqar.azeem54/"
    ]
   },
   {
@@ -573,66 +600,71 @@ function webImg(i){if(i.dataset.live&&!i.dataset.tried){i.dataset.tried=1;i.src=
     "@type": "PostalAddress",
     "addressLocality": "Riyadh",
     "addressCountry": "SA"
+   },
+   "@id": "https://waqarazeem.dev/#business"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "كم تكلفة موقع ووردبريس في السعودية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "تعتمد على عدد الصفحات، وهل تحتاج العربية والإنجليزية، أو متجراً إلكترونياً، أو خصائص مخصصة. بعد مكالمة قصيرة أرسل لك عرض سعر ثابتاً بنطاق العمل والجدول الزمني، دون مفاجآت."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "كم يستغرق بناء موقع ووردبريس؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "موقع شركة من 5 إلى 10 صفحات يستغرق عادةً من أسبوع إلى 3 أسابيع بعد جاهزية المحتوى. المتجر الإلكتروني أو لوحة البيانات المخصصة يستغرق وقتاً أطول حسب المنتجات والخصائص."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل يمكنك بناء موقع ثنائي اللغة (عربي وإنجليزي)؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. أبني مواقع ثنائية اللغة بتخطيط عربي صحيح من اليمين إلى اليسار (RTL)، ومنها مواقع Insights KSA بالعربية والإنجليزية ومتجر Shopify العربي لدانتيل الرياض."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل تعمل على WooCommerce أم Shopify؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "على الاثنين. WooCommerce يناسب الشركات التي تريد تحكماً كاملاً على ووردبريس، و Shopify يناسب المتاجر التي تريد منصة مُدارة. أساعدك في الاختيار، ثم أتولى الإعداد والمنتجات والمدفوعات والشحن."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل يمكنك تسريع موقعي الحالي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. أفحص الموقع بـ Google PageSpeed و Core Web Vitals، ثم أعالج الصور والتخزين المؤقت والسكربتات والإضافات والاستضافة لتُحمَّل الصفحات أسرع على الجوال."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل تعمل مع عملاء خارج السعودية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. بنيت مواقع لعملاء في الإمارات والمملكة المتحدة والولايات المتحدة وأستراليا وباكستان وغيرها، وأعمل عن بُعد عبر مناطق زمنية مختلفة."
+     }
+    }
+   ],
+   "inLanguage": "ar",
+   "@id": "https://waqarazeem.dev/ar/#faq",
+   "isPartOf": {
+    "@id": "https://waqarazeem.dev/ar/#webpage"
    }
   }
- ],
- "inLanguage": "ar"
+ ]
 }</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "كم تكلفة موقع ووردبريس في السعودية؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "تعتمد على عدد الصفحات، وهل تحتاج العربية والإنجليزية، أو متجراً إلكترونياً، أو خصائص مخصصة. بعد مكالمة قصيرة أرسل لك عرض سعر ثابتاً بنطاق العمل والجدول الزمني، دون مفاجآت."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "كم يستغرق بناء موقع ووردبريس؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "موقع شركة من 5 إلى 10 صفحات يستغرق عادةً من أسبوع إلى 3 أسابيع بعد جاهزية المحتوى. المتجر الإلكتروني أو لوحة البيانات المخصصة يستغرق وقتاً أطول حسب المنتجات والخصائص."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "هل يمكنك بناء موقع ثنائي اللغة (عربي وإنجليزي)؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "نعم. أبني مواقع ثنائية اللغة بتخطيط عربي صحيح من اليمين إلى اليسار (RTL)، ومنها مواقع Insights KSA بالعربية والإنجليزية ومتجر Shopify العربي لدانتيل الرياض."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "هل تعمل على WooCommerce أم Shopify؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "على الاثنين. WooCommerce يناسب الشركات التي تريد تحكماً كاملاً على ووردبريس، و Shopify يناسب المتاجر التي تريد منصة مُدارة. أساعدك في الاختيار، ثم أتولى الإعداد والمنتجات والمدفوعات والشحن."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "هل يمكنك تسريع موقعي الحالي؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "نعم. أفحص الموقع بـ Google PageSpeed و Core Web Vitals، ثم أعالج الصور والتخزين المؤقت والسكربتات والإضافات والاستضافة لتُحمَّل الصفحات أسرع على الجوال."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "هل تعمل مع عملاء خارج السعودية؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "نعم. بنيت مواقع لعملاء في الإمارات والمملكة المتحدة والولايات المتحدة وأستراليا وباكستان وغيرها، وأعمل عن بُعد عبر مناطق زمنية مختلفة."
-   }
-  }
- ],
- "inLanguage": "ar"
-}</script>
+
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
 <style>
